@@ -509,6 +509,29 @@
   padding: 7px;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+  position: relative;
+  border-radius: 8px;
+}
+.context-detail {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  padding: inherit;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--surface-hover);
+  border-radius: inherit;
+  clip-path: inset(0 0 0 100% round 8px);
+  transition: clip-path 0.18s ease;
+  pointer-events: none;
+}
+.context-indicator:hover .context-detail,
+.context-indicator:focus .context-detail {
+  clip-path: inset(0 round 8px);
 }
 .response-facts dd {
   font-size: 14px;

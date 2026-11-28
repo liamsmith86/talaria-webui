@@ -10,7 +10,12 @@
     "many": "Примерно {count} токенов · оценка после сжатия",
     "other": "Примерно {count} токена · оценка после сжатия"
   },
-  "About {percent} context used · estimated after compression": "Занято примерно {percent} контекста · оценка после сжатия",
+  "About {used} / {count} token": {
+    "one": "Примерно {used} / {count} токен",
+    "few": "Примерно {used} / {count} токена",
+    "many": "Примерно {used} / {count} токенов",
+    "other": "Примерно {used} / {count} токена"
+  },
   "Accent color": "Акцентный цвет",
   "Add a profile to connect to another Hermes address or profile.": "Добавьте профиль, чтобы подключиться к другому адресу или профилю Hermes.",
   "Add profile": "Добавить профиль",
@@ -727,9 +732,15 @@
   "{name} needs attention": "{name}: требуется внимание",
   "{name} response": "Ответ: {name}",
   "{name} unavailable": "{name}: недоступно",
-  "{percent} context used · last request": "Занято {percent} контекста · последний запрос",
+  "{percent} context used · {tokens}": "Занято {percent} контекста · {tokens}",
   "{seconds}s": "{seconds} с",
   "{size} KB": "{size} КБ",
+  "{used} / {count} token": {
+    "one": "{used} / {count} токен",
+    "few": "{used} / {count} токена",
+    "many": "{used} / {count} токенов",
+    "other": "{used} / {count} токена"
+  },
   "{used} of storage is used.": "Занято {used} хранилища.",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "Сессия «{title}» будет безвозвратно удалена из Hermes. Это действие нельзя отменить."
 }

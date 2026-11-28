@@ -9,7 +9,11 @@
     "many": "Environ {count} jetons · estimation après compression",
     "other": "Environ {count} jetons · estimation après compression"
   },
-  "About {percent} context used · estimated after compression": "Environ {percent} du contexte utilisé · estimation après compression",
+  "About {used} / {count} token": {
+    "one": "Environ {used} / {count} jeton",
+    "many": "Environ {used} / {count} jetons",
+    "other": "Environ {used} / {count} jetons"
+  },
   "Accent color": "Couleur d’accentuation",
   "Add a profile to connect to another Hermes address or profile.": "Ajoutez un profil pour vous connecter à une autre adresse ou à un autre profil Hermes.",
   "Add profile": "Ajouter un profil",
@@ -714,9 +718,14 @@
   "{name} needs attention": "{name} a besoin de votre attention",
   "{name} response": "Réponse de {name}",
   "{name} unavailable": "{name} indisponible",
-  "{percent} context used · last request": "{percent} du contexte utilisé · dernière requête",
+  "{percent} context used · {tokens}": "{percent} du contexte utilisé · {tokens}",
   "{seconds}s": "{seconds} s",
   "{size} KB": "{size} Ko",
+  "{used} / {count} token": {
+    "one": "{used} / {count} jeton",
+    "many": "{used} / {count} jetons",
+    "other": "{used} / {count} jetons"
+  },
   "{used} of storage is used.": "{used} du stockage est utilisé.",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "« {title} » sera définitivement supprimé de Hermes. Cette action est irréversible."
 }

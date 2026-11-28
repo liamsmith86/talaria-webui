@@ -9,7 +9,11 @@
     "many": "Circa {count} token · stima dopo la compressione",
     "other": "Circa {count} token · stima dopo la compressione"
   },
-  "About {percent} context used · estimated after compression": "Contesto usato: circa {percent} · stima dopo la compressione",
+  "About {used} / {count} token": {
+    "one": "Circa {used} / {count} token",
+    "many": "Circa {used} / {count} token",
+    "other": "Circa {used} / {count} token"
+  },
   "Accent color": "Colore di accento",
   "Add a profile to connect to another Hermes address or profile.": "Aggiungi un profilo per connetterti a un altro indirizzo o profilo Hermes.",
   "Add profile": "Aggiungi profilo",
@@ -714,9 +718,14 @@
   "{name} needs attention": "{name} richiede attenzione",
   "{name} response": "Risposta di {name}",
   "{name} unavailable": "{name} non disponibile",
-  "{percent} context used · last request": "Contesto usato: {percent} · ultima richiesta",
+  "{percent} context used · {tokens}": "Contesto usato: {percent} · {tokens}",
   "{seconds}s": "{seconds} s",
   "{size} KB": "{size} KB",
+  "{used} / {count} token": {
+    "one": "{used} / {count} token",
+    "many": "{used} / {count} token",
+    "other": "{used} / {count} token"
+  },
   "{used} of storage is used.": "Spazio di archiviazione usato: {used}.",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "La sessione «{title}» verrà eliminata definitivamente da Hermes. L’operazione non può essere annullata."
 }

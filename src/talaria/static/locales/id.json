@@ -7,7 +7,9 @@
   "About {count} token · estimated after compression": {
     "other": "Sekitar {count} token · perkiraan setelah pemadatan"
   },
-  "About {percent} context used · estimated after compression": "Sekitar {percent} konteks terpakai · perkiraan setelah pemadatan",
+  "About {used} / {count} token": {
+    "other": "Sekitar {used} / {count} token"
+  },
   "Accent color": "Warna aksen",
   "Add a profile to connect to another Hermes address or profile.": "Tambahkan profil untuk terhubung ke alamat atau profil Hermes lain.",
   "Add profile": "Tambah profil",
@@ -688,9 +690,12 @@
   "{name} needs attention": "{name} memerlukan perhatian Anda",
   "{name} response": "Respons {name}",
   "{name} unavailable": "{name} tidak tersedia",
-  "{percent} context used · last request": "{percent} konteks terpakai · permintaan terakhir",
+  "{percent} context used · {tokens}": "{percent} konteks terpakai · {tokens}",
   "{seconds}s": "{seconds} dtk",
   "{size} KB": "{size} KB",
+  "{used} / {count} token": {
+    "other": "{used} / {count} token"
+  },
   "{used} of storage is used.": "{used} penyimpanan telah terpakai.",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "“{title}” akan dihapus permanen dari Hermes. Tindakan ini tidak dapat diurungkan."
 }

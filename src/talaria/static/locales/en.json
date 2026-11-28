@@ -8,7 +8,10 @@
     "one": "About {count} token · estimated after compression",
     "other": "About {count} tokens · estimated after compression"
   },
-  "About {percent} context used · estimated after compression": "About {percent} context used · estimated after compression",
+  "About {used} / {count} token": {
+    "one": "About {used} / {count} token",
+    "other": "About {used} / {count} tokens"
+  },
   "Accent color": "Accent color",
   "Add a profile to connect to another Hermes address or profile.": "Add a profile to connect to another Hermes address or profile.",
   "Add profile": "Add profile",
@@ -701,9 +704,13 @@
   "{name} needs attention": "{name} needs attention",
   "{name} response": "{name} response",
   "{name} unavailable": "{name} unavailable",
-  "{percent} context used · last request": "{percent} context used · last request",
+  "{percent} context used · {tokens}": "{percent} context used · {tokens}",
   "{seconds}s": "{seconds}s",
   "{size} KB": "{size} KB",
+  "{used} / {count} token": {
+    "one": "{used} / {count} token",
+    "other": "{used} / {count} tokens"
+  },
   "{used} of storage is used.": "{used} of storage is used.",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "“{title}” will be permanently deleted from Hermes. This cannot be undone."
 }

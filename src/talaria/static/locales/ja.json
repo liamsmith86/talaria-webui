@@ -7,7 +7,9 @@
   "About {count} token · estimated after compression": {
     "other": "約{count}トークン · 圧縮後の推定値"
   },
-  "About {percent} context used · estimated after compression": "コンテキスト使用率 約{percent} · 圧縮後の推定値",
+  "About {used} / {count} token": {
+    "other": "約{used} / {count} トークン"
+  },
   "Accent color": "アクセントカラー",
   "Add a profile to connect to another Hermes address or profile.": "別のHermesアドレスやプロファイルに接続するには、プロファイルを追加してください。",
   "Add profile": "プロファイルを追加",
@@ -688,9 +690,12 @@
   "{name} needs attention": "{name}の確認が必要です",
   "{name} response": "{name}の応答",
   "{name} unavailable": "{name}は利用できません",
-  "{percent} context used · last request": "コンテキスト使用率 {percent} · 前回のリクエスト",
+  "{percent} context used · {tokens}": "コンテキスト使用率 {percent} · {tokens}",
   "{seconds}s": "{seconds}秒",
   "{size} KB": "{size} KB",
+  "{used} / {count} token": {
+    "other": "{used} / {count} トークン"
+  },
   "{used} of storage is used.": "ストレージの{used}を使用しています。",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "「{title}」はHermesから完全に削除されます。この操作は元に戻せません。"
 }

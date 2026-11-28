@@ -123,26 +123,29 @@ export function ContextIndicator({ app }) {
   // Older plugins know no size for the compressed context.
   if (compressed && !estimated) {
     const label = t("Context compressed · usage updates after the next reply");
-    return html`<span class="context-indicator" role="img" aria-label=${label} title=${label}>
-      <${Icon} name="context" size=${18} /><span aria-hidden="true">–</span>
-    </span>`;
+    return html`<${Gauge} value="–" label=${label} detail=${label} />`;
   }
   const used = numberValue(context?.used),
     maximum = numberValue(context?.maximum);
   if (used === null) return null;
-  const percent =
-    maximum > 0 ? Math.min(100, (used / maximum) * 100) : null;
-  const percentage = percent === null ? null : formatNumber(percent / 100, {
-    style: "percent", maximumFractionDigits: 0,
-  });
-  const label = estimated
-    ? percent !== null
-      ? t("About {percent} context used · estimated after compression", { percent: percentage })
-      : n("About {count} token · estimated after compression", "About {count} tokens · estimated after compression", used)
-    : percent !== null
-      ? t("{percent} context used · last request", { percent: percentage })
-      : n("{count} input token · last request", "{count} input tokens · last request", used);
-  return html`<span class="context-indicator" role="img" aria-label=${label} title=${label}>
-    <${Icon} name="context" size=${18} /><span>${percentage ?? n("{count} token", "{count} tokens", used)}</span>
+  if (!(maximum > 0))
+    return html`<${Gauge} value=${n("{count} token", "{count} tokens", used)} label=${estimated
+      ? n("About {count} token · estimated after compression", "About {count} tokens · estimated after compression", used)
+      : n("{count} input token · last request", "{count} input tokens · last request", used)} />`;
+  const percent = formatNumber(Math.min(1, used / maximum), { style: "percent", maximumFractionDigits: 0 });
+  const values = { used: formatNumber(used) };
+  // The request's whole input: instructions, tools and the conversation so far.
+  const tokens = estimated
+    ? n("About {used} / {count} token", "About {used} / {count} tokens", maximum, values)
+    : n("{used} / {count} token", "{used} / {count} tokens", maximum, values);
+  return html`<${Gauge} value=${percent} detail=${tokens}
+    label=${t("{percent} context used · {tokens}", { percent, tokens })} />`;
+}
+
+// Hovering or focusing the gauge slides its detail out over the title, so nothing moves.
+function Gauge({ value, label, detail }) {
+  return html`<span class="context-indicator" role="img" aria-label=${label} tabindex=${detail ? 0 : undefined}>
+    <${Icon} name="context" size=${18} /><span>${value}</span>
+    ${detail && html`<span class="context-detail"><${Icon} name="context" size=${18} />${detail}</span>`}
   </span>`;
 }

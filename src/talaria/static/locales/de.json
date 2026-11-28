@@ -8,7 +8,10 @@
     "one": "Etwa {count} Token · Schätzung nach der Komprimierung",
     "other": "Etwa {count} Tokens · Schätzung nach der Komprimierung"
   },
-  "About {percent} context used · estimated after compression": "Etwa {percent} des Kontexts belegt · Schätzung nach der Komprimierung",
+  "About {used} / {count} token": {
+    "one": "Etwa {used} / {count} Token",
+    "other": "Etwa {used} / {count} Tokens"
+  },
   "Accent color": "Akzentfarbe",
   "Add a profile to connect to another Hermes address or profile.": "Füge ein Profil hinzu, um dich mit einer anderen Hermes-Adresse oder einem anderen Hermes-Profil zu verbinden.",
   "Add profile": "Profil hinzufügen",
@@ -701,9 +704,13 @@
   "{name} needs attention": "{name} benötigt Aufmerksamkeit",
   "{name} response": "Antwort von {name}",
   "{name} unavailable": "{name} nicht verfügbar",
-  "{percent} context used · last request": "{percent} des Kontexts belegt · letzte Anfrage",
+  "{percent} context used · {tokens}": "{percent} des Kontexts belegt · {tokens}",
   "{seconds}s": "{seconds} s",
   "{size} KB": "{size} KB",
+  "{used} / {count} token": {
+    "one": "{used} / {count} Token",
+    "other": "{used} / {count} Tokens"
+  },
   "{used} of storage is used.": "{used} des Speicherplatzes sind belegt.",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "„{title}“ wird dauerhaft aus Hermes gelöscht. Das kann nicht rückgängig gemacht werden."
 }

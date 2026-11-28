@@ -359,12 +359,14 @@ def test_compaction_is_shown_on_every_device_after_reloads_and_hours_away(page, 
         )
         third.reload()
         expect(indicator).to_have_attribute(
-            "aria-label", "About 1% context used · estimated after compression"
+            "aria-label", "1% context used · About 1,200 / 128,000 tokens"
         )
         del peer.discovery_overrides[f"/talaria/v1/sessions/{sid}/context"]
         peer.messages[sid].extend(turns(2, start=5))
         third.evaluate("async sid => (await import('/static/store.js')).refreshHistory(sid)", sid)
-        expect(indicator).to_have_attribute("aria-label", "9% context used · last request")
+        expect(indicator).to_have_attribute(
+            "aria-label", "9% context used · 12,000 / 128,000 tokens"
+        )
         assert layout(third)[4:] == ["compacted", "Message 5", "Message 6"]
 
 
