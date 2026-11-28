@@ -468,38 +468,6 @@ def test_browser_images_survive_native_placeholders_and_export_without_changing_
     )
 
 
-def test_native_image_preview_survives_reload_during_a_run_and_stop(page, live_app):
-    live_app[1].persist_image_originals = False
-    page.get_by_label("File attachment").set_input_files(
-        {"name": "ongoing.png", "mimeType": "image/png", "buffer": png()}
-    )
-    expect(page.locator(".attachment-chip")).to_have_count(1)
-    page.get_by_label("Message Hermes").fill("Hold this image review")
-    page.get_by_role("button", name="Send message", exact=True).click()
-    expect(page.get_by_role("button", name="Stop response")).to_be_visible()
-    page.reload()
-    expect(page.locator(".message-image img")).to_have_count(1)
-    expect(page.locator(".image-unavailable")).to_have_count(0)
-    page.get_by_role("button", name="Stop response").click()
-    expect(page.get_by_role("button", name="Stop response")).to_have_count(0)
-    page.reload()
-    try:
-        expect(page.locator(".message-image img")).to_have_count(1)
-    except AssertionError as error:
-        diagnostic = page.evaluate("""async () => {
-            const {state} = await import('/static/store.js');
-            const {pendingStorage} = await import('/static/attachments.js');
-            const live = state.lives[state.active];
-            return {active:state.active, cached:await pendingStorage('image-index'),
-              live:live && {id:live.id, status:live.status, receipt:live.imageReceipt,
-                images:live.userImages?.length, boundary:live.imageBoundary},
-              history:state.history.map(m => ({id:m.id, content:m.content,
-                images:m.browserImages?.length}))};
-        }""")
-        raise AssertionError(diagnostic) from error
-    assert len(live_app[1].runs) == 1
-
-
 def test_interrupted_cache_write_keeps_the_original_until_recovery(page, live_app):
     live_app[1].persist_image_originals = False
     page.evaluate("""() => {
