@@ -410,6 +410,16 @@ export function Notice({ kind, text, time, matched = false }) {
   </article>`;
 }
 
+// Background subagents still out, until Hermes saves their results and the session carries on.
+export function BackgroundWait({ work }) {
+  const since = Math.min(...work.map((item) => Number(item.since)).filter(Number.isFinite));
+  return html`<div class="background-wait" role="status">
+    <span class="tool-icon"><${Icon} name="branch" size=${14} /></span
+    ><span class="tool-verb">${n("Waiting for {count} background subagent", "Waiting for {count} background subagents", work.length)}</span
+    >${Number.isFinite(since) && html`<time class="tool-meta">${humanTime(since)}</time>`}
+  </div>`;
+}
+
 export function AgentCard({ tool }) {
   const [open, setOpen] = useState(false);
   return html`<details

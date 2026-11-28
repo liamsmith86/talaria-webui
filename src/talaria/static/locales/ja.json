@@ -625,6 +625,9 @@
   "Wait for this response to finish before running the command.": "コマンドを実行する前に、この応答が完了するまでお待ちください。",
   "Wait for this session to load before sending.": "送信する前に、このセッションの読み込みが完了するまでお待ちください。",
   "Waiting for an earlier response in this conversation.": "この会話の前の応答を待っています。",
+  "Waiting for {count} background subagent": {
+    "other": "バックグラウンドのサブエージェント {count} 件を待っています"
+  },
   "Web UI": "Web UI",
   "Working": "作業中",
   "Working checkout": "作業用チェックアウト",

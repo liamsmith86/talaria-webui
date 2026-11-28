@@ -625,6 +625,9 @@
   "Wait for this response to finish before running the command.": "Tunggu hingga respons ini selesai sebelum menjalankan perintah.",
   "Wait for this session to load before sending.": "Tunggu hingga sesi ini selesai dimuat sebelum mengirim.",
   "Waiting for an earlier response in this conversation.": "Menunggu respons sebelumnya dalam percakapan ini.",
+  "Waiting for {count} background subagent": {
+    "other": "Menunggu {count} subagen di latar belakang"
+  },
   "Web UI": "Antarmuka web",
   "Working": "Sedang bekerja",
   "Working checkout": "Salinan kerja",

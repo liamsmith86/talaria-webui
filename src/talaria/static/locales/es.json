@@ -635,6 +635,11 @@
   "Wait for this response to finish before running the command.": "Espera a que termine esta respuesta antes de ejecutar el comando.",
   "Wait for this session to load before sending.": "Espera a que se cargue esta sesión antes de enviar.",
   "Waiting for an earlier response in this conversation.": "Esperando una respuesta anterior de esta conversación.",
+  "Waiting for {count} background subagent": {
+    "one": "Esperando a {count} subagente en segundo plano",
+    "many": "Esperando a {count} subagentes en segundo plano",
+    "other": "Esperando a {count} subagentes en segundo plano"
+  },
   "Web UI": "Interfaz web",
   "Working": "Trabajando",
   "Working checkout": "Copia de desarrollo",

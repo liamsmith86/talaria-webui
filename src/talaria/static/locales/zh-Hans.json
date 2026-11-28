@@ -625,6 +625,9 @@
   "Wait for this response to finish before running the command.": "请等待此回复完成后，再执行命令。",
   "Wait for this session to load before sending.": "请等待此会话加载完成后再发送。",
   "Waiting for an earlier response in this conversation.": "正在等待此对话中较早的回复。",
+  "Waiting for {count} background subagent": {
+    "other": "正在等待 {count} 个后台子智能体"
+  },
   "Web UI": "网页界面",
   "Working": "处理中",
   "Working checkout": "开发工作区",

@@ -11,6 +11,7 @@ from starlette.responses import JSONResponse, StreamingResponse
 
 from . import __version__, auth
 from .content import MAX_CHAT_BODY, REASONING, image_inputs
+from .delegation_wakes import outstanding
 from .extensions import (
     PREFIX,
     Extensions,
@@ -389,6 +390,8 @@ async def messages(request: Request):
         raise APIError("Invalid message page.", 400) from exc
     state = request.app.state
     page = await message_page(state.hermes, sid, offset, limit=limit)
+    if not offset:
+        page["background"] = outstanding(page["data"])
     if (await state.extensions.check(state.hermes)).get("rewind"):
         from .branching import mark_branch_points
 

@@ -630,6 +630,10 @@
   "Wait for this response to finish before running the command.": "Wait for this response to finish before running the command.",
   "Wait for this session to load before sending.": "Wait for this session to load before sending.",
   "Waiting for an earlier response in this conversation.": "Waiting for an earlier response in this conversation.",
+  "Waiting for {count} background subagent": {
+    "one": "Waiting for {count} background subagent",
+    "other": "Waiting for {count} background subagents"
+  },
   "Web UI": "Web UI",
   "Working": "Working",
   "Working checkout": "Working checkout",

@@ -640,6 +640,12 @@
   "Wait for this response to finish before running the command.": "Прежде чем выполнять команду, дождитесь завершения этого ответа.",
   "Wait for this session to load before sending.": "Прежде чем отправлять, дождитесь загрузки сессии.",
   "Waiting for an earlier response in this conversation.": "Ожидание предыдущего ответа в этом диалоге.",
+  "Waiting for {count} background subagent": {
+    "one": "Ожидание {count} фонового субагента",
+    "few": "Ожидание {count} фоновых субагентов",
+    "many": "Ожидание {count} фоновых субагентов",
+    "other": "Ожидание {count} фонового субагента"
+  },
   "Web UI": "Веб-интерфейс",
   "Working": "Работает",
   "Working checkout": "Рабочая копия",
