@@ -19,7 +19,9 @@ from .test_conversation_features import seed
 CATALOG_ROUTE = "**/static/locales/*.json"
 
 
-@pytest.mark.parametrize("locale", ["en", "zh-Hans", "es", "pt-BR", "fr", "de", "ja"])
+@pytest.mark.parametrize(
+    "locale", ["en", "zh-Hans", "zh-Hant", "es", "pt-BR", "fr", "de", "ja", "ko", "ru", "it", "id"]
+)
 def test_shipped_languages_cover_login_and_mobile_settings(browser, live_app, locale):
     catalog = json.loads(
         (Path(__file__).parents[1] / f"src/talaria/static/locales/{locale}.json").read_text()
@@ -136,8 +138,8 @@ def test_browser_language_matching_respects_scripts_and_invalid_hints(language_p
         (["zh-CN"], "zh-Hans"),
         (["zh-SG"], "zh-Hans"),
         (["zh-Hans-TW"], "zh-Hans"),
-        (["zh-TW"], "en"),
-        (["zh-Hant", "ja-JP"], "ja"),
+        (["zh-TW"], "zh-Hant"),
+        (["zh-HK"], "zh-Hant"),
         (["invalid_locale", "--", "de-AT"], "de"),
         (["", None, "fr-CA"], "fr"),
         (["pt-PT"], "pt-BR"),
