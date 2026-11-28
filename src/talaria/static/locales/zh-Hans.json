@@ -241,6 +241,7 @@
   "Images can be sent after this response finishes.": "回复完成后即可发送图片。",
   "Images must be valid and total no more than 6 MB.": "请使用有效图片，总大小不得超过 6 MB。",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "图片总大小不得超过 6 MB。请移除图片或选择更小的文件。",
+  "In background": "后台",
   "Include earlier messages": "包含更早的消息",
   "Input tokens": "输入词元",
   "Install or update the Talaria plugin to use slash commands.": "安装或更新 Talaria 插件后即可使用斜杠命令。",

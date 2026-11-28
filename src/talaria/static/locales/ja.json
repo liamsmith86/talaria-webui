@@ -241,6 +241,7 @@
   "Images can be sent after this response finishes.": "この応答が完了すると画像を送信できます。",
   "Images must be valid and total no more than 6 MB.": "有効な画像を使用し、合計サイズを6 MB以下にしてください。",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "画像の合計サイズは6 MBまでです。画像を削除するか、より小さいファイルを選択してください。",
+  "In background": "バックグラウンド",
   "Include earlier messages": "以前のメッセージも含める",
   "Input tokens": "入力トークン",
   "Install or update the Talaria plugin to use slash commands.": "スラッシュコマンドを使うには、Talariaプラグインをインストールまたは更新してください。",

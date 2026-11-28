@@ -243,6 +243,7 @@
   "Images can be sent after this response finishes.": "Images can be sent after this response finishes.",
   "Images must be valid and total no more than 6 MB.": "Images must be valid and total no more than 6 MB.",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "Images must total no more than 6 MB. Remove an image or choose smaller files.",
+  "In background": "In background",
   "Include earlier messages": "Include earlier messages",
   "Input tokens": "Input tokens",
   "Install or update the Talaria plugin to use slash commands.": "Install or update the Talaria plugin to use slash commands.",

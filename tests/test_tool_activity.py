@@ -535,6 +535,8 @@ def test_a_background_result_continues_the_session_once(page, live_app, monkeypa
     open_session(page, sid)
     waiting = page.get_by_role("status").filter(has_text="Waiting for 1 background subagent")
     expect(waiting).to_be_visible()
+    # The dispatch returned at once, which says nothing about the subagent's work.
+    expect(page.locator(".tool-card .tool-status")).to_have_text("In background")
     send(page, "Carry on meanwhile")
     # The reply ended with the result still due, so nothing starts yet.
     expect(waiting).to_be_visible()

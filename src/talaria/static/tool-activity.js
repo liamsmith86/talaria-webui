@@ -19,6 +19,7 @@ const statuses = {
   timeout: msg("Timed out"),
   timed_out: msg("Timed out"),
   not_reported: msg("Not reported"),
+  background: msg("In background"),
 };
 const failures = new Set(["failed", "error", "cancelled", "interrupted", "timeout", "timed_out"]);
 const toolFailed = (tool) => failures.has(tool.status);
@@ -172,7 +173,21 @@ function toolLabel(tool, active) {
     text && html`<span class="tool-subject">${text}</span>`];
 }
 
+// A background delegate_task returns as soon as its subagents start
+// (tools/delegate_tool_dispatch.py), so its call completing says nothing about their work.
+function sentToBackground(tool) {
+  if (tool.name !== "delegate_task" || !tool.output?.includes?.("dispatched")) return false;
+  try {
+    const result = JSON.parse(tool.output);
+    return result?.status === "dispatched" && result.mode === "background";
+  } catch {
+    return false;
+  }
+}
+
 function ToolStatus({ tool }) {
+  if (tool.status !== "running" && sentToBackground(tool))
+    return html`<span class="tool-status">${statusText("background")}</span>`;
   const label = statusText(tool.status);
   if (tool.status === "running")
     return html`<span class="tool-status"><span class="spinner" /><span class="sr-only">${label}</span></span>`;

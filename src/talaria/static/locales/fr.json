@@ -245,6 +245,7 @@
   "Images can be sent after this response finishes.": "Les images pourront être envoyées une fois cette réponse terminée.",
   "Images must be valid and total no more than 6 MB.": "Les images doivent être valides et ne pas dépasser 6 Mo au total.",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "Les images ne doivent pas dépasser 6 Mo au total. Retirez une image ou choisissez des fichiers plus petits.",
+  "In background": "En arrière-plan",
   "Include earlier messages": "Inclure les messages précédents",
   "Input tokens": "Jetons d’entrée",
   "Install or update the Talaria plugin to use slash commands.": "Installez ou mettez à jour le plugin Talaria pour utiliser les commandes slash.",
