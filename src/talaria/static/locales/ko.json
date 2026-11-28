@@ -7,7 +7,9 @@
   "About {count} token · estimated after compression": {
     "other": "약 {count}토큰 · 압축 후 추정치"
   },
-  "About {percent} context used · estimated after compression": "컨텍스트 약 {percent} 사용 · 압축 후 추정치",
+  "About {used} / {count} token": {
+    "other": "약 {used} / {count} 토큰"
+  },
   "Accent color": "강조 색상",
   "Add a profile to connect to another Hermes address or profile.": "다른 Hermes 주소나 프로필에 연결하려면 프로필을 추가하세요.",
   "Add profile": "프로필 추가",
@@ -688,9 +690,12 @@
   "{name} needs attention": "{name} 확인 필요",
   "{name} response": "{name} 응답",
   "{name} unavailable": "{name} 사용할 수 없음",
-  "{percent} context used · last request": "컨텍스트 {percent} 사용 · 마지막 요청",
+  "{percent} context used · {tokens}": "컨텍스트 {percent} 사용 · {tokens}",
   "{seconds}s": "{seconds}초",
   "{size} KB": "{size} KB",
+  "{used} / {count} token": {
+    "other": "{used} / {count} 토큰"
+  },
   "{used} of storage is used.": "저장 공간을 {used} 사용하고 있습니다.",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "‘{title}’ 세션이 Hermes에서 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
 }

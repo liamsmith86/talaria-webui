@@ -36,7 +36,7 @@ def test_response_details_context_and_line_breaks(page, live_app):
     expect(dialog).to_contain_text("12,000")
     page.get_by_role("button", name="Close dialog").click()
     expect(page.locator(".context-indicator")).to_have_attribute(
-        "aria-label", "9% context used · last request"
+        "aria-label", "9% context used · 12,000 / 128,000 tokens"
     )
     peer.messages["notes"][-1]["content"] = (
         "First line\nSecond line\nThird line\n\nNew paragraph\n\n```text\ncode one\ncode two\n```"

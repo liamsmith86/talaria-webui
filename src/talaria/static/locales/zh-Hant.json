@@ -7,7 +7,9 @@
   "About {count} token · estimated after compression": {
     "other": "約 {count} 個 token · 壓縮後的估計值"
   },
-  "About {percent} context used · estimated after compression": "已使用約 {percent} 的上下文 · 壓縮後的估計值",
+  "About {used} / {count} token": {
+    "other": "約 {used} / {count} 個 token"
+  },
   "Accent color": "強調色",
   "Add a profile to connect to another Hermes address or profile.": "新增設定檔，即可連線到其他 Hermes 位址或設定檔。",
   "Add profile": "新增設定檔",
@@ -688,9 +690,12 @@
   "{name} needs attention": "{name} 需要你處理",
   "{name} response": "{name} 的回覆",
   "{name} unavailable": "{name} 無法使用",
-  "{percent} context used · last request": "已使用 {percent} 的上下文 · 上次要求",
+  "{percent} context used · {tokens}": "已使用 {percent} 的上下文 · {tokens}",
   "{seconds}s": "{seconds} 秒",
   "{size} KB": "{size} KB",
+  "{used} / {count} token": {
+    "other": "{used} / {count} 個 token"
+  },
   "{used} of storage is used.": "已使用 {used} 的儲存空間。",
   "“{title}” will be permanently deleted from Hermes. This cannot be undone.": "「{title}」將從 Hermes 永久刪除。此動作無法復原。"
 }
