@@ -93,9 +93,18 @@ def assess(rows):
         if failed([delivery(r) for r in tail]) and failed_wakes(shown) >= FAILED_WAKE_LIMIT:
             return None
         return "wake", [delivery(r) for r in tail], tail[-1].get("id")
+    return "wait" if outstanding(rows) else None
+
+
+def outstanding(rows):
+    """Background work dispatched in rows that has not reported back, as the page shows it."""
     delivered = {delivery(r)["delegation_id"] for r in rows if delivery(r)}
-    waiting = any(i not in delivered for r in rows for i in dispatched(r))
-    return "wait" if waiting else None
+    return [
+        {"delegation_id": i, "since": r.get("timestamp")}
+        for r in rows
+        for i in dispatched(r)
+        if i not in delivered
+    ]
 
 
 def failed_wakes(rows):

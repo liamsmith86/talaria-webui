@@ -26,6 +26,7 @@ export const state = {
   historyLoaded: false,
   historyHasMore: false,
   historyOffset: 0,
+  background: [],
   sessionDetails: null,
   readOnlyParent: null,
   searchWindow: null,
@@ -577,6 +578,7 @@ export async function openSession(id, parent = null, replace = false, messageId 
     sessionDetails: null,
     historyHasMore: false,
     historyOffset: 0,
+    background: [],
     readOnlyParent: parent,
     searchWindow: messageId,
     findOpen: false,
@@ -609,6 +611,7 @@ export async function openSession(id, parent = null, replace = false, messageId 
         loading: false,
         historyHasMore: !!result.has_more,
         historyOffset: result.next_offset ?? (result.data || []).length,
+        background: backgroundWork(result),
       });
       if (canonical !== id) refreshSessionDetails(canonical).catch(() => {});
     }
@@ -623,6 +626,8 @@ export async function openSession(id, parent = null, replace = false, messageId 
     if (opening === controller) opening = null;
   }
 }
+// Background work the newest saved rows dispatched and Hermes has not reported back yet.
+const backgroundWork = (result) => Array.isArray(result.background) ? result.background : [];
 function withoutRows(rows, loaded) {
   const existing = new Set(loaded.map((message) => message.id));
   return rows.filter((message) => message.id == null || !existing.has(message.id));
@@ -660,6 +665,7 @@ export async function refreshHistory(id, commit = true, signal) {
       loading: false,
       historyHasMore: older.length ? state.historyHasMore : !!result.has_more,
       historyOffset: (result.next_offset ?? (result.data || []).length) + older.length,
+      background: backgroundWork(result),
     });
     if (canonical !== id) refreshSessionDetails(canonical).catch(() => {});
   } else if (state.active !== id || state.searchWindow) {
@@ -732,6 +738,7 @@ export function newConversation(replace = false) {
     loading: false,
     historyHasMore: false,
     historyOffset: 0,
+    background: [],
     sidebar: false,
     error: "",
     draftModel: null,

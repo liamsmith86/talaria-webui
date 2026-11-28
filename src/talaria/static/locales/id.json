@@ -241,6 +241,7 @@
   "Images can be sent after this response finishes.": "Gambar dapat dikirim setelah respons ini selesai.",
   "Images must be valid and total no more than 6 MB.": "Gambar harus valid dan totalnya tidak lebih dari 6 MB.",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "Total ukuran gambar tidak boleh lebih dari 6 MB. Keluarkan satu gambar atau pilih file yang lebih kecil.",
+  "In background": "Di latar belakang",
   "Include earlier messages": "Sertakan pesan sebelumnya",
   "Input tokens": "Token input",
   "Install or update the Talaria plugin to use slash commands.": "Instal atau perbarui plugin Talaria untuk menggunakan perintah garis miring.",
@@ -625,6 +626,9 @@
   "Wait for this response to finish before running the command.": "Tunggu hingga respons ini selesai sebelum menjalankan perintah.",
   "Wait for this session to load before sending.": "Tunggu hingga sesi ini selesai dimuat sebelum mengirim.",
   "Waiting for an earlier response in this conversation.": "Menunggu respons sebelumnya dalam percakapan ini.",
+  "Waiting for {count} background subagent": {
+    "other": "Menunggu {count} subagen di latar belakang"
+  },
   "Web UI": "Antarmuka web",
   "Working": "Sedang bekerja",
   "Working checkout": "Salinan kerja",

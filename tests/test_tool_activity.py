@@ -533,8 +533,13 @@ def test_a_background_result_continues_the_session_once(page, live_app, monkeypa
     peer.sessions[sid] = {"id": sid, "title": "Background", "source": "api_server"}
     peer.messages[sid] = background_rows(sid)
     open_session(page, sid)
+    waiting = page.get_by_role("status").filter(has_text="Waiting for 1 background subagent")
+    expect(waiting).to_be_visible()
+    # The dispatch returned at once, which says nothing about the subagent's work.
+    expect(page.locator(".tool-card .tool-status")).to_have_text("In background")
     send(page, "Carry on meanwhile")
     # The reply ended with the result still due, so nothing starts yet.
+    expect(waiting).to_be_visible()
     assert len(peer.runs) == 1
     peer.messages[sid].append(delivered(len(peer.messages[sid]) + 1))
     deadline = time.monotonic() + 10
@@ -548,6 +553,7 @@ def test_a_background_result_continues_the_session_once(page, live_app, monkeypa
     expect(page.locator(".message.notice")).to_contain_text("Background delegation completed")
     reply = page.get_by_text("What would you like to explore next?", exact=True)
     expect(reply).to_have_count(2)
+    expect(waiting).to_have_count(0)
     # Its own message is Talaria's, so the result's notice stands in for it.
     expect(page.locator(".message.user")).to_have_count(2)
     assert len(peer.runs) == 2

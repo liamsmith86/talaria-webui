@@ -247,6 +247,7 @@
   "Images can be sent after this response finishes.": "Изображения можно будет отправить, когда этот ответ завершится.",
   "Images must be valid and total no more than 6 MB.": "Изображения должны быть корректными, а их общий размер — не более 6 МБ.",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "Общий размер изображений не должен превышать 6 МБ. Уберите одно из изображений или выберите файлы поменьше.",
+  "In background": "В фоновом режиме",
   "Include earlier messages": "Включить предыдущие сообщения",
   "Input tokens": "Входные токены",
   "Install or update the Talaria plugin to use slash commands.": "Чтобы использовать команды со слешем, установите или обновите плагин Talaria.",
@@ -640,6 +641,12 @@
   "Wait for this response to finish before running the command.": "Прежде чем выполнять команду, дождитесь завершения этого ответа.",
   "Wait for this session to load before sending.": "Прежде чем отправлять, дождитесь загрузки сессии.",
   "Waiting for an earlier response in this conversation.": "Ожидание предыдущего ответа в этом диалоге.",
+  "Waiting for {count} background subagent": {
+    "one": "Ожидание {count} фонового субагента",
+    "few": "Ожидание {count} фоновых субагентов",
+    "many": "Ожидание {count} фоновых субагентов",
+    "other": "Ожидание {count} фонового субагента"
+  },
   "Web UI": "Веб-интерфейс",
   "Working": "Работает",
   "Working checkout": "Рабочая копия",

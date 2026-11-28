@@ -17,6 +17,7 @@ import {
   ActivityGroup,
   AgentCard,
   GuidanceRow,
+  BackgroundWait,
   Notice,
   ThoughtRow,
   ToolRow,
@@ -808,6 +809,8 @@ export function Conversation({ app, commands = [], onDismissCommand, noChat = fa
       parts=${live.parts}
     />`);
   transcript.push(...trailing);
+  if (app.background.length && !streaming && !app.searchWindow && !(live && !live.persisted))
+    transcript.push(html`<${BackgroundWait} key="background" work=${app.background} />`);
   const empty = noChat && !transcript.length;
   return html`${app.findOpen &&
     html`<${ConversationFind}

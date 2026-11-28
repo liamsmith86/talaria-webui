@@ -25,10 +25,11 @@ async function readWindow(id, previous, signal) {
   // Bound catch-up even after a tab has slept through thousands of tool calls.
   const budget = previous.length ? previous.length + 1000 : 100;
   const pages = [];
-  let offset = 0, page, origin, trim = 0, reached = false;
+  let offset = 0, page, latest, origin, trim = 0, reached = false;
   do {
     const limit = Math.min(500, budget - offset, Math.max(100, previous.length + 100));
     page = await api(endpoint(id, offset, limit), { signal });
+    latest ??= page;
     if (page.session_id && page.session_id !== id) {
       // Never combine rows from opposite sides of native compaction.
       if (offset) page = await api(endpoint(page.session_id, 0, 100), { signal });
@@ -58,6 +59,6 @@ async function readWindow(id, previous, signal) {
   return {
     data: pages.toReversed().flat().slice(trim),
     has_more: trim > 0 || !!page.has_more, next_offset: offset - trim,
-    verify: pages.length > 1 ? origin : null,
+    verify: pages.length > 1 ? origin : null, background: latest.background,
   };
 }

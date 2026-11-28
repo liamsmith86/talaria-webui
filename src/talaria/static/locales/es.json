@@ -245,6 +245,7 @@
   "Images can be sent after this response finishes.": "Podrás enviar imágenes cuando termine esta respuesta.",
   "Images must be valid and total no more than 6 MB.": "Las imágenes deben ser válidas y no superar los 6 MB en total.",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "Las imágenes no deben superar los 6 MB en total. Quita una imagen o elige archivos más pequeños.",
+  "In background": "En segundo plano",
   "Include earlier messages": "Incluir mensajes anteriores",
   "Input tokens": "Tokens de entrada",
   "Install or update the Talaria plugin to use slash commands.": "Instala o actualiza el plugin de Talaria para usar comandos con barra (/).",
@@ -635,6 +636,11 @@
   "Wait for this response to finish before running the command.": "Espera a que termine esta respuesta antes de ejecutar el comando.",
   "Wait for this session to load before sending.": "Espera a que se cargue esta sesión antes de enviar.",
   "Waiting for an earlier response in this conversation.": "Esperando una respuesta anterior de esta conversación.",
+  "Waiting for {count} background subagent": {
+    "one": "Esperando a {count} subagente en segundo plano",
+    "many": "Esperando a {count} subagentes en segundo plano",
+    "other": "Esperando a {count} subagentes en segundo plano"
+  },
   "Web UI": "Interfaz web",
   "Working": "Trabajando",
   "Working checkout": "Copia de desarrollo",

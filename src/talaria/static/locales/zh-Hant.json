@@ -241,6 +241,7 @@
   "Images can be sent after this response finishes.": "回覆完成後即可傳送圖片。",
   "Images must be valid and total no more than 6 MB.": "圖片必須有效，且總大小不得超過 6 MB。",
   "Images must total no more than 6 MB. Remove an image or choose smaller files.": "圖片總大小不得超過 6 MB。請移除圖片或選擇較小的檔案。",
+  "In background": "背景",
   "Include earlier messages": "包含較早的訊息",
   "Input tokens": "輸入 token",
   "Install or update the Talaria plugin to use slash commands.": "安裝或更新 Talaria 外掛程式即可使用斜線指令。",
@@ -625,6 +626,9 @@
   "Wait for this response to finish before running the command.": "請等這則回覆完成後，再執行指令。",
   "Wait for this session to load before sending.": "請等這個工作階段載入完成後再傳送。",
   "Waiting for an earlier response in this conversation.": "正在等待這段對話中較早的回覆。",
+  "Waiting for {count} background subagent": {
+    "other": "正在等候 {count} 個背景子代理程式"
+  },
   "Web UI": "網頁介面",
   "Working": "處理中",
   "Working checkout": "開發工作副本",

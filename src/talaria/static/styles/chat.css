@@ -567,6 +567,16 @@
 .reasoning[open] > summary .tool-subject {
   display: none;
 }
+.background-wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.background-wait .tool-verb,
 .tool-card.working .tool-verb,
 .reasoning.working .tool-verb,
 .activity.working > summary .tool-verb {
