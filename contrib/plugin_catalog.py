@@ -76,6 +76,27 @@ def require_clean_validation(result):
     return report
 
 
+def adopt_orphans():
+    """Hermes detaches work it starts: a fresh home installs the catalog's default plugins in the
+    background, and that outlives validation. Adopting orphaned descendants lets the home be
+    deleted after they finish rather than while they still write to it. Linux only, as in CI."""
+    if sys.platform != "linux":
+        return
+    import ctypes
+
+    pr_set_child_subreaper = 36
+    if ctypes.CDLL(None, use_errno=True).prctl(pr_set_child_subreaper, 1, 0, 0, 0) != 0:
+        raise OSError(ctypes.get_errno(), "Could not adopt Hermes's detached processes.")
+
+
+def wait_for_descendants():
+    while True:
+        try:
+            os.wait()
+        except ChildProcessError:
+            return
+
+
 def validate(plugin, profile):
     env = {
         key: value
@@ -226,6 +247,7 @@ def main():
 
     hermes_source = Path(hermes_cli.__file__).resolve().parents[1]
     hermes_sha = git("rev-parse", "HEAD", cwd=hermes_source)
+    adopt_orphans()
     with tempfile.TemporaryDirectory(prefix="talaria-catalog-") as temporary:
         root = Path(temporary)
         checkout = root / "checkout"
@@ -235,6 +257,7 @@ def main():
         manifest = yaml.safe_load((plugin / "plugin.yaml").read_text())
         requirements = quarantined_requirements(manifest, root)
         report = validate(plugin, root / "profile")
+        wait_for_descendants()
         entry = entry_for(manifest, sha)
         check_entry(entry, hermes_source)
     args.output.mkdir(parents=True, exist_ok=True)
