@@ -26,6 +26,7 @@ from . import (
 )
 from .auth_sessions import Revocations
 from .config import Settings
+from .delegation_wakes import DelegationWakes
 from .hermes import APIError, Hermes, valid_api_key
 from .profiles import ProfileRouter, Profiles
 from .profiles import listing as profile_listing
@@ -105,9 +106,11 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app):
         await app.state.command_followers.resume()
+        await app.state.delegation_wakes.resume()
         try:
             yield {"talaria_stop_streams": app.state.profiles.stop_streams}
         finally:
+            await app.state.delegation_wakes.close()
             await app.state.command_followers.close()
             await app.state.profiles.close()
 
@@ -198,6 +201,11 @@ def create_app(
         profiles.app.state.command_followers
         if profiles
         else CommandFollowers(app.state.session_state, app.state.profiles)
+    )
+    app.state.delegation_wakes = (
+        profiles.app.state.delegation_wakes
+        if profiles
+        else DelegationWakes(app.state.session_state, app.state.profiles)
     )
     if profiles is None:
         app.add_middleware(ProfileRouter, profiles=app.state.profiles)

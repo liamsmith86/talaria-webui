@@ -56,6 +56,15 @@ CREATE TABLE IF NOT EXISTS preferences (
     PRIMARY KEY (profile, session)
 );
 CREATE INDEX IF NOT EXISTS preferences_by_age ON preferences (profile, updated);
+-- A session waiting for the results of background work it dispatched (delegation_wakes.py).
+CREATE TABLE IF NOT EXISTS background_waits (
+    profile TEXT NOT NULL,
+    session TEXT NOT NULL,
+    -- JSON: the model choices the wake turn repeats.
+    options TEXT NOT NULL,
+    until REAL NOT NULL,
+    PRIMARY KEY (profile, session)
+);
 """
 
 FIND_COMMAND = "SELECT * FROM commands WHERE profile = ? AND id = ?"
@@ -241,6 +250,29 @@ class SessionState:
         rows = self.read("SELECT * FROM commands WHERE status = 'running' ORDER BY started")
         return [(row["profile"], command_record(row)) for row in rows]
 
+    # Background waits
+
+    def wait_for_background(self, profile, session, options, until):
+        self.write(
+            lambda db: db.execute(
+                "INSERT OR REPLACE INTO background_waits VALUES (?, ?, ?, ?)",
+                (profile, session, json.dumps(options), until),
+            )
+        )
+
+    def stop_waiting(self, profile, session):
+        self.write(
+            lambda db: db.execute(
+                "DELETE FROM background_waits WHERE profile = ? AND session = ?",
+                (profile, session),
+            )
+        )
+
+    def background_waits(self):
+        """(profile, session, options, until) for every wait that has not expired."""
+        rows = self.read("SELECT * FROM background_waits WHERE until > ?", (time.time(),))
+        return [(r["profile"], r["session"], json.loads(r["options"]), r["until"]) for r in rows]
+
     # Preferences
 
     def preferences(self, profile, session, parent=None):
@@ -297,15 +329,17 @@ class SessionState:
                 "DELETE FROM commands WHERE profile = ? AND (session = ? OR result_session = ?)",
                 (profile, session, session),
             )
-            db.execute(
-                "DELETE FROM preferences WHERE profile = ? AND session = ?", (profile, session)
-            )
+            for table in ("preferences", "background_waits"):
+                db.execute(
+                    f"DELETE FROM {table} WHERE profile = ? AND session = ?", (profile, session)
+                )
 
         self.write(operation)
 
     def forget_profile(self, profile):
         def operation(db):
             db.execute("DELETE FROM commands WHERE profile = ?", (profile,))
-            db.execute("DELETE FROM preferences WHERE profile = ?", (profile,))
+            for table in ("preferences", "background_waits"):
+                db.execute(f"DELETE FROM {table} WHERE profile = ?", (profile,))
 
         self.write(operation)

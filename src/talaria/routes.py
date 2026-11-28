@@ -455,13 +455,20 @@ async def start_run(request: Request):
     run_model_options(data, payload)
     idem = text_field(data, "request_id", 128) or secrets.token_hex(16)
     identifier(idem)
-    state = request.app.state
+    return JSONResponse(await submit_run(request.app.state, payload, idem), status_code=202)
+
+
+async def submit_run(state, payload, idem):
+    """Start a run in Hermes and follow it, then wait for any background work it starts."""
     # ProfileRouter keeps this connection in flight until the request completes;
     # connection replacement/removal already refuses while that count is nonzero.
     with state.profiles.reserve_run():
         options = {
             "json": payload,
-            "headers": {"Idempotency-Key": idem, "X-Hermes-Session-Key": f"talaria:{sid}"},
+            "headers": {
+                "Idempotency-Key": idem,
+                "X-Hermes-Session-Key": f"talaria:{payload['session_id']}",
+            },
         }
         try:
             # Probe at admission: an open tab can submit before discovery finishes
@@ -477,8 +484,9 @@ async def start_run(request: Request):
             run_id = identifier(object_result(result).get("run_id", ""))
         except APIError as exc:
             raise APIError("Hermes did not return a readable run identifier.") from exc
-        state.profiles.attach(state, run_id)
-    return JSONResponse(result, status_code=202)
+        channel = state.profiles.attach(state, run_id)
+    state.delegation_wakes.follow(state.profile_id, payload["session_id"], payload, channel)
+    return result
 
 
 async def run(request: Request):

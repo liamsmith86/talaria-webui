@@ -5,12 +5,10 @@ import time
 
 from playwright.sync_api import expect
 
-from .conftest import fire_timers, hold_timers, wait_for_store, wait_for_timer
+from .conftest import fire_timers, wait_for_store
 from .fake_hermes import STEER_OPEN
-from .test_conversation_features import seed
+from .test_conversation_features import seed, send
 from .test_session_continuity import open_session
-
-BACKGROUND_CHECK = 10000
 
 
 def call(call_id, name, **arguments):
@@ -501,11 +499,9 @@ def test_guidance_sent_while_working_stays_in_the_saved_reply(page, live_app):
     expect(page.locator(".message.user")).to_have_count(2)
 
 
-def test_a_background_result_appears_while_the_session_is_open(page, live_app):
-    peer = live_app[1]
-    sid = seed(peer, "background")
+def background_rows(sid):
     dispatched = {"status": "dispatched", "mode": "background", "delegation_id": "deleg-1"}
-    peer.messages[sid] = [
+    return [
         {"id": 1, "role": "user", "content": "Ask a subagent"},
         {
             "id": 2,
@@ -516,24 +512,63 @@ def test_a_background_result_appears_while_the_session_is_open(page, live_app):
         {"id": 3, **result("d1", dispatched), "timestamp": time.time()},
         {"id": 4, "role": "assistant", "content": "Dispatched; I will report back."},
     ]
-    hold_timers(page, BACKGROUND_CHECK)
+
+
+def delivered(row_id, failed=False):
+    mark, status = ("✗", "failed") if failed else ("✓", "completed")
+    return {
+        "id": row_id,
+        "role": "user",
+        "display_kind": "async_delegation_complete",
+        "content": "[ASYNC DELEGATION BATCH COMPLETE — deleg-1]\nA unit has finished.\n\n"
+        f"--- {mark} TASK 1/1: Check  (status={status}) ---\nChecked.",
+        "timestamp": time.time(),
+    }
+
+
+def test_a_background_result_continues_the_session_once(page, live_app, monkeypatch):
+    monkeypatch.setattr("talaria.delegation_wakes.POLL_SECONDS", 0.1)
+    peer = live_app[1]
+    sid = "background"
+    peer.sessions[sid] = {"id": sid, "title": "Background", "source": "api_server"}
+    peer.messages[sid] = background_rows(sid)
     open_session(page, sid)
-    expect(page.locator(".message.assistant")).to_have_count(1)
-    wait_for_timer(page, BACKGROUND_CHECK)
-    # Hermes saves the result without a turn; nothing else prompts a refresh.
-    peer.messages[sid].append(
-        {
-            "id": 5,
-            "role": "user",
-            "display_kind": "async_delegation_complete",
-            "display_metadata": {"delegation_id": "deleg-1"},
-            "content": "[ASYNC DELEGATION BATCH COMPLETE] Checked.",
-        }
-    )
-    fire_timers(page, BACKGROUND_CHECK)
-    expect(page.locator(".message.notice")).to_be_visible(timeout=20000)
-    held = "d => [...heldTimers.values()].some((t) => t.delay === d)"
-    assert not page.evaluate(held, BACKGROUND_CHECK), "Polling continued after the result arrived"
+    send(page, "Carry on meanwhile")
+    # The reply ended with the result still due, so nothing starts yet.
+    assert len(peer.runs) == 1
+    peer.messages[sid].append(delivered(len(peer.messages[sid]) + 1))
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        wake = list(peer.runs.values())[-1]
+        if len(peer.runs) == 2 and wake["status"] == "completed":
+            break
+        time.sleep(0.05)
+    assert wake["input"].startswith("[BACKGROUND RESULTS ARRIVED — deleg-1]")
+    fire_timers(page, 15000)
+    expect(page.locator(".message.notice")).to_contain_text("Background delegation completed")
+    reply = page.get_by_text("What would you like to explore next?", exact=True)
+    expect(reply).to_have_count(2)
+    # Its own message is Talaria's, so the result's notice stands in for it.
+    expect(page.locator(".message.user")).to_have_count(2)
+    assert len(peer.runs) == 2
+
+
+def test_failed_background_results_stop_waking_after_three():
+    from talaria.delegation_wakes import FAILED_WAKE_LIMIT, assess, wake_text
+
+    rows = background_rows("failing")
+    assert assess(rows) == "wait"
+    for index in range(FAILED_WAKE_LIMIT):
+        rows.append(delivered(len(rows) + 1, failed=True))
+        assert assess(rows)[0] == "wake", index
+        rows.append({"id": len(rows) + 1, "role": "user", "content": wake_text(["deleg-1"])})
+        rows.append({"id": len(rows) + 1, "role": "assistant", "content": "Retrying."})
+    rows.append(delivered(len(rows) + 1, failed=True))
+    assert assess(rows) is None
+    # A success still continues, and so does anything after the person writes.
+    assert assess([*rows[:-1], delivered(len(rows))])[0] == "wake"
+    rows[-1:-1] = [{"id": 99, "role": "user", "content": "Try once more"}]
+    assert assess(rows)[0] == "wake"
 
 
 def test_a_step_with_nothing_to_show_does_not_offer_to_open(page, live_app):
