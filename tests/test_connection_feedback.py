@@ -58,8 +58,9 @@ def test_connection_waits_for_saved_values_before_allowing_edits_or_submission(m
         )
         expect(page.get_by_label("Hermes profile", exact=True)).to_have_value("research")
         expect(page.get_by_label("API key", exact=True)).to_have_attribute(
-            "placeholder", "Leave blank to keep saved key"
+            "placeholder", "Saved key"
         )
+        expect(page.get_by_text("Leave blank to keep the saved key.", exact=True)).to_be_visible()
         expect(test).to_be_enabled()
         expect(save).to_be_enabled()
 

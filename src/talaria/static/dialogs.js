@@ -205,13 +205,14 @@ export function Connection({
             setTested(null);
           }}
           placeholder=${keyFromEnv ? t("Managed by server environment") : keySet
-            ? t("Leave blank to keep saved key")
+            ? t("Saved key")
             : t("Your Hermes API server key")}
           autocomplete="new-password"
       /></label>
       ${keyFromEnv && html`<p class="field-help">
         ${t("Using {variable} from the server environment.", { variable: "TALARIA_HERMES_API_KEY" })}
       </p>`}
+      ${keySet && !keyFromEnv && html`<p class="field-help">${t("Leave blank to keep the saved key.")}</p>`}
       ${!loaded && !error && html`<p class="field-help" role="status">${t("Loading…")}</p>`}
       ${error && html`<div class="form-error" role="alert">${t(error)}</div>`}
       ${tested?.url === url && tested?.profile === profile && tested?.key === key &&

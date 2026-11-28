@@ -5,11 +5,16 @@ import { useEffect, useState } from "./vendor/hooks.js";
 export const languages = [
   { code: "en", name: "English", dir: "ltr" },
   { code: "zh-Hans", name: "简体中文", dir: "ltr" },
+  { code: "zh-Hant", name: "繁體中文", dir: "ltr" },
   { code: "es", name: "Español", dir: "ltr" },
   { code: "pt-BR", name: "Português (Brasil)", dir: "ltr" },
   { code: "fr", name: "Français", dir: "ltr" },
   { code: "de", name: "Deutsch", dir: "ltr" },
   { code: "ja", name: "日本語", dir: "ltr" },
+  { code: "ko", name: "한국어", dir: "ltr" },
+  { code: "ru", name: "Русский", dir: "ltr" },
+  { code: "it", name: "Italiano", dir: "ltr" },
+  { code: "id", name: "Bahasa Indonesia", dir: "ltr" },
 ];
 const storageKey = "talaria.language";
 const listeners = new Set();
