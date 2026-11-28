@@ -40,6 +40,11 @@ jobs:
   checks:
     needs: version
     if: needs.version.outputs.tested != 'true'
+    # A called workflow's jobs can't ask for more than this grants, and GitHub refuses the whole
+    # run at startup otherwise. CI's failure report needs issues, though it never runs here.
+    permissions:
+      contents: read
+      issues: write
     uses: ./.github/workflows/ci.yml
     with:
       full: true

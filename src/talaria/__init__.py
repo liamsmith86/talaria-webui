@@ -1,3 +1,3 @@
 """Talaria, a web client for Hermes Agent."""
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
