@@ -48,7 +48,7 @@
     "src/talaria/static/message-actions.js": "9ee2b1536e4cacb8a93cb8ea9a799e506a12962a31524aade6d1de10015c0076",
     "src/talaria/static/message-insights.js": "d9ba8270c2825a566b88ac3c9ac65a413c6801a24ebd1142a2f6524d4e959805",
     "src/talaria/static/models.js": "508702557354754dce2f3532d0e85b14c12d28bc7a50f9597ce3fbeb0b9aa268",
-    "src/talaria/static/page-lifecycle.js": "ce3e3ad282d37233e74e3eb526f5c3b74f7f8d89bc2aa416801bf5862f30e80f",
+    "src/talaria/static/page-lifecycle.js": "791baf38f6bf220230f99b934b18025448f4495e22c0df5a3d6cd7dde1981e4d",
     "src/talaria/static/paths.js": "1e7d456deac1d758b39764f86a91ec646c1000507faaa17fe9c81ddfd53e967f",
     "src/talaria/static/profile-context.js": "929e1c1929c001321d07c738c0f16182aa65356591dda94a87ed0d34873cf914",
     "src/talaria/static/profiles.js": "b9f6fd099f57035ce70c7b365c5a62f07845d1d2f9f6e704e495cfcf2a42d35b",
@@ -92,9 +92,9 @@
     "src/talaria/static/vendor/purify.js": "1a06b721ad8b46d6174b21f22ea70290aaf3e5a81d65af3b7178113953f7c9b1"
   },
   "outputs": {
-    "app.js": "69696c086f2d833a35875f5eaa3cf47d2d488bcc9b632cf99da01efbc9124686",
+    "app.js": "55613cb4c86758a3e0855a642b9705951cd1e924d81745184d38d706c9eb11f2",
     "app.js.LEGAL.txt": "5e8bec2691a57f15156bb556fc6a9433badc707bbf5675c76607b4c43f2ffbf7",
-    "app.js.map": "e306b4bb4987a06b2b4d8c88d6c29710ef4d2ade0f861a70747685d0cb3cd9d3",
+    "app.js.map": "a9f4eb5c8d37e822c8c0e573f2ad88b2ddd6257829f71230c9eebb637edb1871",
     "appearance.js": "ee72fb422aa49fff0fccb147d55442d115a5bcff3d244e8479d6c696448b213a",
     "boot.js": "1f525fc72f6442a7286e25a1379aa92432e95dc0bb66109240207f4c72c43f3c",
     "demo.js": "a76c6a7515e24be40ef5270543e3dede8edf882e83c08f0c485432215c6b21d7",
