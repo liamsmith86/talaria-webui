@@ -40,7 +40,7 @@ def wake_text(ids):
     )
 
 
-# How Hermes heads a background result (tools/process_registry_notifications.py). Its messages
+# How Hermes heads a background result (agent/completion_notices/rendering.py). Its messages
 # API leaves out the row's display metadata, so the text is what names the delegation.
 DELIVERED = re.compile(r"\A\[ASYNC DELEGATION BATCH COMPLETE — ([^\]\s]+)\]")
 FAILED = ("\n--- ✗ TASK", "\n--- ERROR ---")

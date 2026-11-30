@@ -12,8 +12,13 @@ from tools.approval_context import (
     reset_current_session_key,
     set_current_session_key,
 )
-from tools.delegate_tool_child_run import _ChildRun
-from tools.delegate_tool_dispatch import _resolve_async_session_key
+
+try:
+    from agent.subagents import child_run
+    from agent.subagents.batch import _resolve_async_session_key
+except ModuleNotFoundError:  # Hermes 0.23.5 and older keep the delegation runtime in tools/.
+    from tools import delegate_tool_child_run as child_run
+    from tools.delegate_tool_dispatch import _resolve_async_session_key
 
 
 async def verify_delegation(home):
@@ -30,7 +35,7 @@ async def verify_delegation(home):
                 parent = SimpleNamespace(session_id=f"parent-{name}")
                 assert _resolve_async_session_key(parent, "")[0] == authority
                 child = SimpleNamespace(session_id=f"child-{name}", run_conversation=child_turn)
-                fixture = _ChildRun(
+                fixture = child_run._ChildRun(
                     child=child,
                     parent_agent=parent,
                     task_index=0,
@@ -47,7 +52,7 @@ async def verify_delegation(home):
 
     set_multiplex_active(True)
     try:
-        with patch("tools.delegate_tool_child_run._get_child_timeout", return_value=5):
+        with patch.object(child_run, "_get_child_timeout", return_value=5):
             await asyncio.gather(run_profile("delegate-a"), run_profile("delegate-b"))
     finally:
         set_multiplex_active(False)
