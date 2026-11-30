@@ -174,7 +174,7 @@ function toolLabel(tool, active) {
 }
 
 // A background delegate_task returns as soon as its subagents start
-// (tools/delegate_tool_dispatch.py), so its call completing says nothing about their work.
+// (agent/subagents/batch.py), so its call completing says nothing about their work.
 function sentToBackground(tool) {
   if (tool.name !== "delegate_task" || !tool.output?.includes?.("dispatched")) return false;
   try {
