@@ -311,6 +311,8 @@ def scripted_talaria(scripted_hermes, tmp_path_factory):
 
 @pytest.fixture(scope="session")
 def browser():
+    # Match the page default: a cold worker's first turn can take longer than expect's 5 s.
+    expect.set_options(timeout=30_000)
     with sync_playwright() as runtime:
         browser = runtime.chromium.launch()
         yield browser
