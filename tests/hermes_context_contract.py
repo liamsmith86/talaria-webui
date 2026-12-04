@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 from copy import deepcopy
+from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import patch
 
@@ -34,6 +35,12 @@ prefill = [
     {"role": "user", "content": "PREFILL_EXAMPLE_QUESTION"},
     {"role": "assistant", "content": "PREFILL_EXAMPLE_ANSWER" + " long example" * 1000},
 ]
+# Hermes 0.23.6 runs tool calls from tools.calls; model_tools only re-exports it.
+TOOL_CALL = (
+    "tools.calls.handle_function_call"
+    if find_spec("tools.calls")
+    else "model_tools.handle_function_call"
+)
 
 
 def configure(prompt="PROFILE_INSTRUCTION", **extras):
@@ -388,9 +395,7 @@ async def main():
                 # actual provider requests, not just the AIAgent constructor fields.
                 before_tool_round = len(seen)
                 tool_round[0] = True
-                with patch(
-                    "model_tools.handle_function_call", return_value="CONTEXT_TOOL_RESULT"
-                ) as tool:
+                with patch(TOOL_CALL, return_value="CONTEXT_TOOL_RESULT") as tool:
                     await run("Verify instructions across a tool round", "tool-round")
                 assert tool.call_count == 1
                 assert len(seen) == before_tool_round + 2

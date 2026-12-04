@@ -51,8 +51,8 @@ jobs:
           fetch-depth: 2
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.9'
-          checksum: &uv-checksum ${{ runner.os == 'macOS' && '5aeca67f2283f75235de40d0bd9c0a5bbc5fce23b6d48b3bf9fa1b2db08382ca' || runner.arch == 'ARM64' && '0797542018e541a9288855df555c8077eed06f7a47d206362030480e8ecc9f3d' || 'a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5' }}
+          version: '0.13.10'
+          checksum: &uv-checksum ${{ runner.os == 'macOS' && 'e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d' || runner.arch == 'ARM64' && '14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2' || 'bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c' }}
           python-version: '3.14.10'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -111,7 +111,7 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         if: steps.scope.outputs.runtime == 'true'
         with:
-          version: '0.13.9'
+          version: '0.13.10'
           checksum: *uv-checksum
           python-version: '3.14.10'
       - if: steps.scope.outputs.runtime == 'true'
@@ -152,7 +152,7 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         if: steps.scope.outputs.browser == 'true'
         with:
-          version: '0.13.9'
+          version: '0.13.10'
           checksum: *uv-checksum
           python-version: '3.14.10'
           # The backend job saves this same dependency cache.
@@ -198,7 +198,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.9'
+          version: '0.13.10'
           checksum: *uv-checksum
           python-version: ${{ matrix.python }}
       - run: uv sync --locked
@@ -235,7 +235,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.9'
+          version: '0.13.10'
           checksum: *uv-checksum
           python-version: '3.12.16'
           # The Linux backend job saves this same dependency cache.
@@ -287,7 +287,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.9'
+          version: '0.13.10'
           checksum: *uv-checksum
           python-version: '3.14.10'
       - name: Prepare the locked Hermes validator
@@ -338,7 +338,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.9'
+          version: '0.13.10'
           checksum: *uv-checksum
           python-version: ${{ matrix.hermes.python }}
       - run: uv sync --locked
@@ -370,7 +370,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.9'
+          version: '0.13.10'
           checksum: *uv-checksum
           python-version: '3.14.10'
       - run: uv sync --locked

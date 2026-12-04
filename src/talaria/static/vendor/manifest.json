@@ -17,19 +17,19 @@
     }
   },
   "marked": {
-    "version": "18.2.1",
-    "tarball": "https://registry.npmjs.org/marked/-/marked-18.2.1.tgz",
-    "integrity": "sha512-ii4bxCTCqqwpT86XZWgJNs+ZnAIZksmLGYMViWA7PDIXYIeNo1x6cDdX3JOip9NM/cI6p8z57FxliACboTruMA==",
+    "version": "18.3.0",
+    "tarball": "https://registry.npmjs.org/marked/-/marked-18.3.0.tgz",
+    "integrity": "sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA==",
     "files": {
-      "marked.js": "5371fea86fd0656b4fc7bea7c94c663109d82789b69433eeee78d42895aa44de"
+      "marked.js": "4d2d824f3035e79b6887380d88c6c9ca0958215d1f4f6c053c562d60babc7172"
     }
   },
   "dompurify": {
-    "version": "3.4.18",
-    "tarball": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.18.tgz",
-    "integrity": "sha512-ofe3wI/uNm68HInABYFJYqQxRw1EaKAjNdrFVKqjUY+UZurvNd2L/HuQe097s/4RivWiZyP6tT7aoT8atjfhwg==",
+    "version": "3.5.0",
+    "tarball": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.0.tgz",
+    "integrity": "sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==",
     "files": {
-      "purify.js": "1a06b721ad8b46d6174b21f22ea70290aaf3e5a81d65af3b7178113953f7c9b1"
+      "purify.js": "5e8c53cd086a012531fc754ee6a7ad7a02e8a06fc4dadd805b912e128c3f6c58"
     }
   },
   "@fontsource-variable/inter": {

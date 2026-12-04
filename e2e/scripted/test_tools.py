@@ -57,10 +57,22 @@ def test_reasoning_appears_once_the_reply_is_done(chat):
     expect(chat.page.locator(".reasoning")).to_contain_text("Weighing it up.")
 
 
-def test_blocked_code_says_which_setting_allows_it(chat):
-    chat.send(plan(tool("execute_code", code="print('hello')"), "blocked"))
+def test_code_asks_first_or_says_which_setting_allows_it(chat):
+    chat.submit(plan(tool("execute_code", code="print('hello')"), "blocked"))
     step = chat.page.locator(".tool-card").filter(has_text="Ran code")
-    expect(step.locator(".tool-status.failed")).to_be_visible()
+    failed = step.locator(".tool-status.failed")
+    card = chat.page.locator(".approval-card")
+    expect(card.or_(failed)).to_be_visible()
+    if card.is_visible():
+        # Hermes 0.23.6 asks a /v1/runs client about code, as it does about commands.
+        expect(card).to_contain_text("print('hello')")
+        card.get_by_role("button", name="Deny", exact=True).click()
+        chat.settle()
+        expect(card).to_have_count(0)
+        expect(step.locator(".tool-blocked")).to_have_count(0)
+        return
+    # Hermes 0.23.5 refuses it under approvals.unattended_mode.
+    chat.settle()
     step.locator("summary").click()
     expect(step.locator(".tool-blocked")).to_have_text(
         "execute_code attempt was blocked by Hermes. Update your Hermes Agent’s config.yaml "
