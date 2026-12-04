@@ -1,7 +1,6 @@
-"""Optional WCAG checks using a caller-supplied, locally pinned axe-core script."""
+"""WCAG checks with the axe-core that npm ci installs from the lockfile."""
 
 import json
-import os
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -12,8 +11,8 @@ from talaria import installation
 
 from .test_conversation_features import png
 
-AXE = os.environ.get("TALARIA_AXE_PATH")
-pytestmark = pytest.mark.skipif(not AXE, reason="Set TALARIA_AXE_PATH to a local axe-core script")
+AXE = Path(__file__).resolve().parents[1] / "node_modules/axe-core/axe.min.js"
+pytestmark = pytest.mark.skipif(not AXE.is_file(), reason="Run npm ci to install axe-core")
 
 
 @pytest.mark.parametrize("theme", ["light", "dark"])

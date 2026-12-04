@@ -13,7 +13,7 @@ requires-python = ">=3.12"
 dependencies = [
   "starlette==1.10.0",
   "httpx==0.29.0",
-  "uvicorn==0.54.0",
+  "uvicorn==0.55.0",
 ]
 
 [project.scripts]
@@ -30,19 +30,18 @@ lint = [
 dev = [
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
-    "playwright==1.65.2",
+    "playwright==1.65.3",
     {include-group = "lint"},
     "pytest-xdist==3.8.0",
     "pytest-timeout==2.4.0",
 ]
+# Nothing installs this: CI's setup-uv reads the pin, so Dependabot keeps uv current.
+ci = ["uv==0.13.12"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/talaria"]
 
 [tool.hatch.build.targets.wheel.hooks.custom]
-
-[tool.uv]
-exclude-newer = "7 days"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

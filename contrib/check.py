@@ -85,18 +85,6 @@ MARKDOWN_STREAM_FILES = {
     "src/talaria/static/vendor/marked.js",
 }
 BROWSERS = ("chromium", "firefox", "webkit")
-# Committing any of these checks that nothing is pinned behind its newest release.
-DEPENDENCY_FILES = {
-    "Dockerfile",
-    "package.json",
-    "package-lock.json",
-    "pyproject.toml",
-    "uv.lock",
-    "contrib/vendor/package.json",
-    "contrib/vendor/package-lock.json",
-}
-# Where CONTRIBUTING.md puts the verified axe-core script.
-AXE = ".local/axe.min.js"
 # Passing checks of the same code count this long, for environment drift that
 # the identity cannot see, such as reinstalled browsers.
 EVIDENCE_SECONDS = 3600
@@ -271,11 +259,6 @@ def check(full=False, native=False, paths=None, skip_native=False):
         scope["native"] = []
     if scope["native"] and not env.get("HERMES_SOURCE"):
         raise SystemExit("Native checks need HERMES_SOURCE (see CONTRIBUTING.md).")
-    if full or "tests/test_accessibility.py" in scope["extra_browser"]:
-        axe = Path(env.get("TALARIA_AXE_PATH", ""))
-        digest = "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c"
-        if not axe.is_file() or hashlib.sha256(axe.read_bytes()).hexdigest() != digest:
-            raise SystemExit(f"Save the verified axe-core script as {AXE} or set TALARIA_AXE_PATH.")
     lint(paths=None if full else paths)
     tests = selection(scope, full)
     if "backend" in tests:
@@ -312,12 +295,6 @@ def reuse_javascript(root):
     reuse_javascript(root)
 
 
-def outdated(root):
-    script = subprocess.run([sys.executable, "contrib/outdated.py"], cwd=root, env=environment())
-    if script.returncode == 1:
-        raise SystemExit("Update the dependencies above, or hold them in contrib/outdated.py.")
-
-
 def pre_commit():
     # Export the index, not HEAD or the working tree: partial staging must not
     # hide violations, and deleting the last reference must reach Vulture.
@@ -337,8 +314,6 @@ def pre_commit():
             cwd=root,
             env=environment(),
         )
-        if DEPENDENCY_FILES.intersection(git("diff", "--cached", "--name-only").splitlines()):
-            outdated(root)
     run("git", "diff", "--cached", "--check")
 
 
@@ -414,8 +389,6 @@ def check_environment():
         ).stdout.strip()
         if source:
             env["HERMES_SOURCE"] = source
-    if not env.get("TALARIA_AXE_PATH") and Path(AXE).is_file():
-        env["TALARIA_AXE_PATH"] = str(Path(AXE).resolve())
     return env
 
 
@@ -602,9 +575,7 @@ def main():
             paths = changed_paths(git("merge-base", args.base, "HEAD"))
         # The same prerequisites as checks of a revision.
         os.environ.update(
-            (key, value)
-            for key, value in check_environment().items()
-            if key in {"HERMES_SOURCE", "TALARIA_AXE_PATH"}
+            (key, value) for key, value in check_environment().items() if key == "HERMES_SOURCE"
         )
         check(full=full, native=native, paths=paths, skip_native=args.skip_native)
 

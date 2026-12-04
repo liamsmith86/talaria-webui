@@ -113,13 +113,8 @@ download() {
     else wget --https-only --timeout=30 --tries=3 -q "$1" -O "$2"; fi
 }
 if ! command -v uv >/dev/null 2>&1; then
-    confirm 'Install pinned uv 0.13.10 from Astral?'
-    download https://astral.sh/uv/0.13.10/install.sh "$work/uv.sh"
-    expected=51781aafe6950cc659f79873e1bdca55fbb9da6e0ef650bf98093a0f0aaaf453
-    if command -v sha256sum >/dev/null 2>&1; then actual=$(sha256sum "$work/uv.sh")
-    elif command -v shasum >/dev/null 2>&1; then actual=$(shasum -a 256 "$work/uv.sh")
-    else fail 'Install sha256sum or shasum to verify uv.'; fi
-    [ "${actual%% *}" = "$expected" ] || fail 'uv installer checksum mismatch; nothing executed.'
+    confirm 'Install uv from Astral?'
+    download https://astral.sh/uv/install.sh "$work/uv.sh"
     uv_bin="${HOME}/.local/bin"
     [ "$(id -u)" -ne 0 ] || uv_bin=/usr/local/bin
     (umask 022; UV_UNMANAGED_INSTALL="$uv_bin" sh "$work/uv.sh")
@@ -152,7 +147,7 @@ export UV_PYTHON_DOWNLOADS=never
 git check-ref-format "refs/heads/$branch" >/dev/null || fail 'Invalid branch name.'
 GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 --single-branch --branch "$branch" -- "$repository" "$work/source"
 commit=$(git -C "$work/source" rev-parse HEAD)
-# Downloaded dependencies use the repository lock and its seven-day cooldown.
+# Downloaded dependencies use the repository lock.
 # Do not install development dependencies or leave a temporary Python interpreter behind.
 # The temporary directory is often a separate filesystem from uv's cache, so copy.
 printf 'Preparing Talaria setup…\n'

@@ -49,17 +49,15 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.10'
-          checksum: &uv-checksum ${{ runner.os == 'macOS' && 'e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d' || runner.arch == 'ARM64' && '14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2' || 'bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c' }}
-          python-version: '3.14.10'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+          # The ci dependency group pins uv, so Dependabot updates it. Python patches follow uv.
+          version-file: pyproject.toml
+          python-version: '3.14'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.22.3'
+          node-version: lts/*
           cache: npm
-      - run: npm install --global npm@12.2.3 --ignore-scripts
-        working-directory: ${{ runner.temp }}
       - name: Install lint tools (retry transient binary downloads)
         run: |
           for attempt in 1 2 3; do
@@ -83,12 +81,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.22.3'
+          node-version: lts/*
           cache: npm
-      - run: npm install --global npm@12.2.3 --ignore-scripts
-        working-directory: ${{ runner.temp }}
       - run: npm ci --ignore-scripts --no-audit --no-fund
       # Pull requests repeat one seed so they can't fail at random. This one explores.
       - run: node tests/markdown_stream_fuzz.mjs 100000 "$GITHUB_RUN_ID"
@@ -108,12 +104,11 @@ jobs:
       - name: Select checks from the PR merge changes
         id: scope
         run: python3 contrib/check.py ci --plan >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.scope.outputs.runtime == 'true'
         with:
-          version: '0.13.10'
-          checksum: *uv-checksum
-          python-version: '3.14.10'
+          version-file: pyproject.toml
+          python-version: '3.14'
       - if: steps.scope.outputs.runtime == 'true'
         run: uv sync --locked
       - name: Run selected backend regressions
@@ -140,7 +135,6 @@ jobs:
         shard: [1, 2]
     env:
       TALARIA_TEST_WORKERS: '3'
-      TALARIA_AXE_PATH: ${{ github.workspace }}/.local/axe.min.js
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -149,12 +143,11 @@ jobs:
       - name: Select checks from the PR merge changes
         id: scope
         run: python3 contrib/check.py ci --plan >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.scope.outputs.browser == 'true'
         with:
-          version: '0.13.10'
-          checksum: *uv-checksum
-          python-version: '3.14.10'
+          version-file: pyproject.toml
+          python-version: '3.14'
           # The backend job saves this same dependency cache.
           save-cache: false
       - if: steps.scope.outputs.browser == 'true'
@@ -163,11 +156,13 @@ jobs:
         uses: ./.github/actions/playwright-browser
         with:
           browser: chromium
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.scope.outputs.browser == 'true'
+        with:
+          node-version: lts/*
+          cache: npm
       - if: steps.scope.outputs.browser == 'true'
-        run: |
-          mkdir -p .local
-          curl --fail --show-error --silent --location --retry 3 https://cdn.jsdelivr.net/npm/axe-core@4.14.1/axe.min.js -o "$TALARIA_AXE_PATH"
-          echo '29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c  .local/axe.min.js' | sha256sum --check
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run selected Chromium regressions
         if: steps.scope.outputs.browser == 'true'
         env:
@@ -187,19 +182,18 @@ jobs:
       matrix:
         include:
           - os: ubuntu-24.04
-            python: '3.12.16'
+            python: '3.12'
           - os: ubuntu-24.04-arm
-            python: '3.15.2'
+            python: '3.15'
           - os: macos-26
-            python: '3.14.10'
+            python: '3.14'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.10'
-          checksum: *uv-checksum
+          version-file: pyproject.toml
           python-version: ${{ matrix.python }}
       - run: uv sync --locked
       - name: Backend, fresh wheel, startup, plugin export, update and rollback
@@ -228,27 +222,26 @@ jobs:
       TALARIA_TEST_SHARD: ${{ matrix.shard }}/4
       # A release runs everything on Chromium, and what can differ on the others.
       TALARIA_TEST_MARK: ${{ inputs.full && matrix.browser != 'chromium' && 'cross_browser' || 'browser' }}
-      TALARIA_AXE_PATH: ${{ github.workspace }}/.local/axe.min.js
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.10'
-          checksum: *uv-checksum
-          python-version: '3.12.16'
+          version-file: pyproject.toml
+          python-version: '3.12'
           # The Linux backend job saves this same dependency cache.
           save-cache: false
       - run: uv sync --locked
       - uses: ./.github/actions/playwright-browser
         with:
           browser: ${{ matrix.browser }}
-      - name: Fetch and verify pinned accessibility engine
-        run: |
-          mkdir -p .local
-          curl --fail --show-error --silent --location --retry 3 https://cdn.jsdelivr.net/npm/axe-core@4.14.1/axe.min.js -o "$TALARIA_AXE_PATH"
-          echo '29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c  .local/axe.min.js' | sha256sum --check
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install axe-core from the lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Browser regressions
         shell: bash
         run: |
@@ -285,11 +278,10 @@ jobs:
           ref: a428f5344f777ccafe389c79d5b09384abef1437 # v0.23.5
           path: .local/hermes-catalog
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.10'
-          checksum: *uv-checksum
-          python-version: '3.14.10'
+          version-file: pyproject.toml
+          python-version: '3.14'
       - name: Prepare the locked Hermes validator
         run: uv sync --project .local/hermes-catalog --frozen --no-dev --extra sms --python "$UV_PYTHON"
       - name: Validate the exact commit and prepare its catalog entry
@@ -311,7 +303,7 @@ jobs:
       matrix:
         # Releases cover the oldest supported release, which is also the current stable one.
         # When a newer stable ships, add it beside this minimum. Main's lockfile targets 3.14.
-        hermes: ${{ fromJSON((inputs.hermes_latest || inputs.hermes_release || github.event_name == 'schedule') && '[{"name":"main","ref":"main","python":"3.14.10"},{"name":"latest release","ref":"latest","python":"3.14.10"}]' || '[{"name":"v0.23.5","ref":"a428f5344f777ccafe389c79d5b09384abef1437","python":"3.14.10"}]') }}
+        hermes: ${{ fromJSON((inputs.hermes_latest || inputs.hermes_release || github.event_name == 'schedule') && '[{"name":"main","ref":"main","python":"3.14"},{"name":"latest release","ref":"latest","python":"3.14"}]' || '[{"name":"v0.23.5","ref":"a428f5344f777ccafe389c79d5b09384abef1437","python":"3.14"}]') }}
     env:
       HERMES_SOURCE: ${{ github.workspace }}/.local/hermes
       HERMES_DISABLE_LAZY_INSTALLS: '1'
@@ -336,10 +328,9 @@ jobs:
           ref: ${{ steps.hermes.outputs.ref }}
           path: .local/hermes
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.10'
-          checksum: *uv-checksum
+          version-file: pyproject.toml
           python-version: ${{ matrix.hermes.python }}
       - run: uv sync --locked
       - name: Install Hermes from its own lockfile (sms extra supplies aiohttp)
@@ -368,11 +359,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.10'
-          checksum: *uv-checksum
-          python-version: '3.14.10'
+          version-file: pyproject.toml
+          python-version: '3.14'
       - run: uv sync --locked
       - name: Walk a new user's install through real Hermes
         env:

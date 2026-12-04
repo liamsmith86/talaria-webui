@@ -2,7 +2,7 @@
 
 ## Setup
 
-You need Python 3.12+, [uv](https://docs.astral.sh/uv/), Node.js 24 and npm 12+.
+You need Python 3.12+, [uv](https://docs.astral.sh/uv/) and a current Node.js LTS.
 
 ```sh
 uv sync --locked
@@ -11,13 +11,12 @@ uv run --locked playwright install --with-deps chromium firefox webkit
 git config --local core.hooksPath .githooks
 ```
 
-Native Hermes tests and the full suite also need Hermes and axe-core:
+Native Hermes tests and the full suite also need Hermes:
 
 ```sh
 git clone --depth 1 --branch v0.23.5 https://github.com/NousResearch/hermes-agent.git .local/hermes
 UV_PROJECT_ENVIRONMENT=$PWD/.local/hermes/venv uv sync --project .local/hermes --frozen --no-dev --extra sms
 git config --local talaria.hermesSource "$PWD/.local/hermes"  # or export HERMES_SOURCE
-curl -fsSL https://cdn.jsdelivr.net/npm/axe-core@4.14.1/axe.min.js -o .local/axe.min.js
 ```
 
 `uv run --locked talaria demo` serves sample chats at http://127.0.0.1:8768.
@@ -57,35 +56,28 @@ anyone watching the repository.
 
 A change doesn't need a test of its own. Add one only for behavior that could
 plausibly break again and that nothing else covers, and delete tests that don't
-meet that bar. Keep real sessions and credentials out of tests. Don't bypass the lockfiles or
-the 7-day dependency cooldown.
+meet that bar. Keep real sessions and credentials out of tests. Don't bypass the lockfiles.
 
 `tests/markdown_stream_fuzz.mjs` checks streamed Markdown against a full parse. Pull requests repeat
 one seed and a nightly job tries a new one. To reproduce a failure, pass its seed:
 `node tests/markdown_stream_fuzz.mjs 100000 <seed>`.
 
-Dependabot updates the Python and npm lockfiles, GitHub Actions and the Docker base image weekly.
-Its minor and patch updates merge on their own once the required checks pass
-(`.github/workflows/auto-merge.yml`). Major versions, a new Python in the Docker image and the
-browser libraries below wait for review. Branch protection doesn't require a pull request to be up
-to date with `main`: Dependabot rebases only on a conflict, so that would hold back all but one of
-a week's updates. The nightly run tests `main` on every browser.
+Dependabot updates the Python and npm lockfiles, GitHub Actions and the Docker images weekly.
+Its updates merge on their own once the required checks pass (`.github/workflows/auto-merge.yml`),
+except the browser libraries below, which wait for review. Branch protection doesn't require a pull
+request to be up to date with `main`: Dependabot rebases only on a conflict, so that would hold back
+all but one of a week's updates. The nightly run tests `main` on every browser.
 It also tracks the browser libraries in `src/talaria/static/vendor/` through
 `contrib/vendor/package-lock.json`. On one of those pull requests, run
 `uv run --locked python contrib/vendor.py` to bring in the files, or lint fails. Prism is a custom
 bundle, so a new version has to be rebuilt by hand.
 
-Every dependency and tool is pinned to an exact version. The uv, npm, Node, Python and axe-core
-versions in `ci.yml`, `outdated.yml`, `install.sh`, `.github/scripts/wsl.sh` and the `Dockerfile`
-are updated by hand because Dependabot can't see them.
-
-`contrib/outdated.py` reports anything behind its newest release that has cleared the cooldown. It
-runs before a commit that changes `pyproject.toml`, `uv.lock`, the `Dockerfile` or an npm manifest,
-and blocks the commit if it finds something. Without a network it warns and lets the commit through.
-Weekly, `.github/workflows/outdated.yml` runs it with `--hand-kept` for the versions Dependabot
-can't see, and keeps one issue open while any are behind. Pull requests fail if they add a
-dependency with a known moderate or worse vulnerability. To stay on an older major version on
-purpose, add it to `HELD` in that script.
+Dependencies are pinned to exact versions in files Dependabot reads. That covers the tools too:
+CI's uv comes from the `ci` dependency group in `pyproject.toml`, and axe-core, which the
+accessibility tests load, from `package.json`. CI's Python patch releases follow uv, and its Node is
+the current LTS. `install.sh` installs the latest uv. Pull requests fail if they add a dependency with
+a known moderate or worse vulnerability. To stay on an older major version on purpose, add an
+`ignore` to `.github/dependabot.yml` with the reason.
 
 ## Frontend build
 
