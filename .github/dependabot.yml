@@ -1,25 +1,23 @@
 version: 2
 
-# The cooldown matches `exclude-newer` in pyproject.toml and `min-release-age` in .npmrc.
 # Major versions stay out of the groups, so one breaking release can't hold up the rest.
-# Minor and patch updates merge once the required checks pass: see workflows/auto-merge.yml.
+# Everything but the vendored browser libraries merges once the required checks pass:
+# see workflows/auto-merge.yml.
 updates:
+  # Also keeps uv current: CI's setup-uv reads the pin in the ci dependency group.
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     groups:
       python:
         update-types: [minor, patch]
 
+  # Also keeps axe-core, which the accessibility tests load, current.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     groups:
       npm:
         update-types: [minor, patch]
@@ -29,8 +27,6 @@ updates:
     directory: /contrib/vendor
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     # Preact 11.0.2 lost text typed just after a dialog closed, about 4% of the time on WebKit.
     # Before moving to 11, check that under CPU pressure, which pull request checks don't do.
     ignore:
@@ -43,8 +39,6 @@ updates:
       - /.github/actions/*
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     groups:
       actions:
         update-types: [minor, patch]
@@ -53,8 +47,3 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
-    # uv's version is shared with CI and install.sh, so it moves with them by hand.
-    ignore:
-      - dependency-name: ghcr.io/astral-sh/uv

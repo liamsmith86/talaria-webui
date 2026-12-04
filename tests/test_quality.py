@@ -69,5 +69,5 @@ def test_javascript_cache_tracks_lock_and_settings(tmp_path):
     for name in ("package.json", "package-lock.json", ".npmrc"):
         shutil.copyfile(ROOT / name, tmp_path / name)
     before = quality.js_identity(tmp_path)
-    (tmp_path / ".npmrc").write_text("ignore-scripts=true\nmin-release-age=14\n")
+    (tmp_path / ".npmrc").write_text("ignore-scripts=false\n")
     assert quality.js_identity(tmp_path) != before

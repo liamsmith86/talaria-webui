@@ -357,27 +357,6 @@ def test_checks_started_with_or_without_uv_run_share_evidence(repo, monkeypatch)
     assert len(calls) == 1
 
 
-def test_checks_find_the_accessibility_engine_where_contributing_puts_it(repo, monkeypatch):
-    monkeypatch.delenv("TALARIA_AXE_PATH", raising=False)
-    assert "TALARIA_AXE_PATH" not in check.check_environment()
-    (repo / ".local").mkdir()
-    (repo / ".local/axe.min.js").write_text("axe")
-    found = str((repo / ".local/axe.min.js").resolve())
-    assert check.check_environment()["TALARIA_AXE_PATH"] == found
-    (repo / "app.py").write_text("answer = 42\n")
-    revision = commit()
-    calls = []
-    monkeypatch.setattr(check, "run", lambda *a, **kw: calls.append(a))
-    # A check run with the documented variable counts for a push without it.
-    monkeypatch.setenv("TALARIA_AXE_PATH", found)
-    check.verify_revision(revision, ["app.py"])
-    monkeypatch.delenv("TALARIA_AXE_PATH")
-    check.verify_revision(revision, ["app.py"])
-    assert len(calls) == 1
-    monkeypatch.setenv("TALARIA_AXE_PATH", "/elsewhere/axe.min.js")
-    assert check.check_environment()["TALARIA_AXE_PATH"] == "/elsewhere/axe.min.js"
-
-
 @pytest.mark.parametrize(
     "command,paths", [("full", None), ("check", ["app.py"])], ids=["full", "focused"]
 )
@@ -461,12 +440,3 @@ def test_invalid_browser_shards_fail_instead_of_omitting_tests(shard):
 
     with pytest.raises(pytest.UsageError):
         browser_shard([], shard)
-
-
-def test_missing_accessibility_engine_fails_before_running_other_checks(monkeypatch):
-    monkeypatch.delenv("TALARIA_AXE_PATH", raising=False)
-    monkeypatch.setattr(
-        check, "lint", lambda **kwargs: pytest.fail("Prerequisites were not checked")
-    )
-    with pytest.raises(SystemExit, match="TALARIA_AXE_PATH"):
-        check.check(paths=["tests/test_accessibility.py"])
