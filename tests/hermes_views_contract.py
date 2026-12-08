@@ -33,7 +33,7 @@ async def verify_titles(run, db, configure, client, headers):
     configure()
 
 
-def verify_views(home):
+async def verify_views(home):
     db = open_db(home / "views")
     store = plugin_store(db)
     adapter = APIServerAdapter(PlatformConfig(enabled=True, extra={"key": "fixture-key"}))
@@ -62,10 +62,8 @@ def verify_views(home):
         assert search.around(store, adapter, "visible", target)["message_id"] == target
         verify_activity(adapter)
     finally:
+        await adapter.disconnect()
         db.close()
-        from gateway.platforms.api_server_runs import _close_run_state
-
-        _close_run_state(adapter)
 
 
 async def verify_history(home):

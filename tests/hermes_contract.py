@@ -24,7 +24,7 @@ from talaria.hermes_plugin.observations import Observations
 
 home = Path(sys.argv[1])
 assert home.is_dir() and str(home).startswith("/tmp/")
-verify_views(home)
+asyncio.run(verify_views(home))
 asyncio.run(verify_history(home))
 asyncio.run(verify_delegation(home))
 db = open_db(home)
