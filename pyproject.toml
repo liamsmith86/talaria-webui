@@ -36,7 +36,7 @@ dev = [
     "pytest-timeout==2.4.0",
 ]
 # Nothing installs this: CI's setup-uv reads the pin, so Dependabot keeps uv current.
-ci = ["uv==0.13.12"]
+ci = ["uv==0.13.13"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/talaria"]
