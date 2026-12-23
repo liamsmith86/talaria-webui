@@ -11,9 +11,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
-  "starlette==1.10.0",
+  "starlette==1.11.2",
   "httpx==0.29.0",
-  "uvicorn==0.56.0",
+  "uvicorn==0.58.0",
 ]
 
 [project.scripts]
@@ -23,20 +23,20 @@ talaria = "talaria.cli:main"
 lint = [
     "actionlint-py==1.7.12.25",
     "pre-commit-hooks==6.0.0",
-    "ruff==0.17.7",
-    "shellcheck-py==0.11.0.1",
+    "ruff==0.17.8",
+    "shellcheck-py==0.12.0.1",
     "vulture==2.16",
 ]
 dev = [
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
-    "playwright==1.66.0",
+    "playwright==1.66.1",
     {include-group = "lint"},
     "pytest-xdist==3.9.0",
     "pytest-timeout==2.4.0",
 ]
 # Nothing installs this: CI's setup-uv reads the pin, so Dependabot keeps uv current.
-ci = ["uv==0.13.15"]
+ci = ["uv==0.14.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/talaria"]
