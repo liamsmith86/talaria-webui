@@ -302,9 +302,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Releases cover the oldest supported release, which is also the current stable one.
-        # When a newer stable ships, add it beside this minimum. Main's lockfile targets 3.14.
-        hermes: ${{ fromJSON((inputs.hermes_latest || inputs.hermes_release || github.event_name == 'schedule') && '[{"name":"main","ref":"main","python":"3.14"},{"name":"latest release","ref":"latest","python":"3.14"}]' || '[{"name":"v0.23.5","ref":"a428f5344f777ccafe389c79d5b09384abef1437","python":"3.14"}]') }}
+        # Releases cover the oldest supported release and the current stable one. When a newer
+        # stable ships, replace the second. Main's lockfile targets 3.14.
+        hermes: ${{ fromJSON((inputs.hermes_latest || inputs.hermes_release || github.event_name == 'schedule') && '[{"name":"main","ref":"main","python":"3.14"},{"name":"latest release","ref":"latest","python":"3.14"}]' || '[{"name":"v0.23.5","ref":"a428f5344f777ccafe389c79d5b09384abef1437","python":"3.14"},{"name":"v1.1.2","ref":"d8778557d325ba4ad5c7da02ec9717c7e7b72e66","python":"3.14"}]') }}
     env:
       HERMES_SOURCE: ${{ github.workspace }}/.local/hermes
       HERMES_DISABLE_LAZY_INSTALLS: '1'
