@@ -66,6 +66,8 @@ jobs:
           done
           exit 1
       - run: uv run --locked --only-group lint python contrib/quality.py
+      # One seed, so a pull request can't fail at random. The nightly job explores new ones.
+      - run: node tests/markdown_stream_fuzz.mjs
       - name: Verify the quality gates
         if: inputs.full
         run: |
@@ -86,7 +88,6 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      # Pull requests repeat one seed so they can't fail at random. This one explores.
       - run: node tests/markdown_stream_fuzz.mjs 100000 "$GITHUB_RUN_ID"
 
   behavior:
