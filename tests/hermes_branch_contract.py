@@ -69,6 +69,19 @@ async def main():
         db.create_session("compressed-tip", "discord", parent_session_id="compressed-original")
         db.append_message("compressed-tip", "assistant", "New context")
         assert db.resolve_resume_session_id("compressed-original") == "compressed-tip"
+        # Messages a compaction joined for the model have no originals to show in the branch. A task
+        # it restated for the model still isn't a message.
+        joined = {"model_only": True}
+        restated = {**joined, "compaction_inflight_task_restatement": True}
+        db.create_session("joined", "api_server")
+        db.append_message("joined", "user", "First\n\nSecond", display_metadata=joined)
+        db.append_message("joined", "assistant", "Third\nFourth", display_metadata=joined)
+        db.append_message("joined", "user", "Restated task", display_metadata=restated)
+        response = await client.post("/talaria/v1/sessions/joined/fork", headers=headers, json={})
+        assert response.status == 201, await response.text()
+        fork = (await response.json())["session"]
+        shown = db.get_messages(fork["id"], include_compacted=True)
+        assert [m["content"] for m in shown] == ["First\n\nSecond", "Third\nFourth"]
         # Default branch names belong to Hermes; no client-generated fixed suffix.
         db.create_session("named-original", "api_server")
         db.set_session_title("named-original", "Named original")

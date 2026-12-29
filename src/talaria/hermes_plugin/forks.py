@@ -17,11 +17,30 @@ class TitleTaken(ValueError):
     """Another session took the branch's title after it was checked."""
 
 
+def copied_rows(rows):
+    """The rows as a branch keeps them. A compaction can join messages for the model and show the
+    archived originals instead. The branch has no originals, so it shows the join. A task the
+    compaction restated for the model was never a message, so it stays out of view."""
+    from agent.message_metadata import INFLIGHT_TASK_RESTATEMENT
+    from persistence.conversation.messages import NewMessage
+    from session_rules.turns import MODEL_ONLY_DISPLAY_METADATA_KEY
+
+    copies = []
+    for row in rows:
+        message = row.as_wire_row()
+        metadata = message.get("display_metadata")
+        if isinstance(metadata, dict) and not metadata.get(INFLIGHT_TASK_RESTATEMENT):
+            kept = {k: v for k, v in metadata.items() if k != MODEL_ONLY_DISPLAY_METADATA_KEY}
+            message = {**message, "display_metadata": kept or None}
+        copies.append(NewMessage.from_live(message))
+    return copies
+
+
 def branch(store, source, title, ends_parent):
     """Copy the session as the native fork does, but end only an API session, and only once the
     copy is complete. A failed copy is removed."""
     from gateway.session_ingress_media import native_inputs_root
-    from persistence.conversation.messages import NewMessage, ReplaceMode
+    from persistence.conversation.messages import ReplaceMode
     from persistence.conversation.sessions import NewSession, SessionLineageKind
 
     sessions, messages = store.handle.sessions, store.handle.messages
@@ -37,7 +56,7 @@ def branch(store, source, title, ends_parent):
         )
     )
     try:
-        rows = [NewMessage.from_live(row.as_wire_row()) for row in messages.read_transcript(sid)]
+        rows = copied_rows(messages.read_transcript(sid))
         messages.replace_transcript(child, rows, ReplaceMode.DESTRUCTIVE)
         try:
             sessions.set_title(child, title)

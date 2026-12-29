@@ -2,7 +2,7 @@
 // Usage: node tests/markdown_stream_fuzz.mjs [runs] [seed]. A failure prints its seed.
 import assert from "node:assert/strict";
 import process from "node:process";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { marked } from "../src/talaria/static/vendor/marked.js";
 import { MarkdownStream } from "../src/talaria/static/markdown-stream.js";
 

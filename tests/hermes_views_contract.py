@@ -1,6 +1,7 @@
 """Native indexed search, archived windows and per-owner activity isolation."""
 
 import inspect
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from aiohttp import web
@@ -22,7 +23,9 @@ async def verify_titles(run, db, configure, client, headers):
     assert response.status == 201, await response.text()
     sid = (await response.json())["session"]["id"]
     assert not db.get_session(sid).get("title")
-    with patch("agent.title_generator.generate_title", return_value="Hermes generated title"):
+    message = SimpleNamespace(content='{"title": "Hermes generated title", "needs_context": false}')
+    reply = SimpleNamespace(choices=[SimpleNamespace(message=message, finish_reason="stop")])
+    with patch("agent.title_generator.call_llm", return_value=reply):
         await run("Please fix the profile configuration", "native-title", session_id=sid)
         await wait_for(lambda: db.get_session_title(sid) == "Hermes generated title")
     assert db.get_session_title_source(sid) == "llm"

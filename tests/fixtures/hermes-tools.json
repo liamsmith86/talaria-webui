@@ -9,9 +9,14 @@
       "delta": "Before the question."
     },
     {
+      "event": "message.interim",
+      "text": "Before the question.",
+      "already_streamed": true
+    },
+    {
       "event": "tool.started",
       "tool": "clarify",
-      "preview": null
+      "preview": "Which environment?"
     },
     {
       "event": "talaria.clarification.request",
@@ -30,7 +35,8 @@
     {
       "event": "tool.completed",
       "tool": "clarify",
-      "error": false
+      "error": false,
+      "preview": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": [\"Development\", \"Production\"], \"status\": \"answered\", \"user_response\": \"Development\"}], \"outcome\": \"submitted\"}"
     },
     {
       "event": "talaria.reasoning.delta",
@@ -71,7 +77,7 @@
     },
     {
       "role": "tool",
-      "content": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": [\"Development\", \"Production\"], \"user_response\": \"Development\"}]}",
+      "content": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": [\"Development\", \"Production\"], \"status\": \"answered\", \"user_response\": \"Development\"}], \"outcome\": \"submitted\"}",
       "tool_call_id": "clarify-fixture",
       "tool_calls": null
     },

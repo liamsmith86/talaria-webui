@@ -12,7 +12,8 @@
     {
       "event": "tool.started",
       "tool": "clarify",
-      "preview": null
+      "preview": "Which environment?",
+      "tool_call_id": "limit-fixture"
     },
     {
       "event": "talaria.clarification.request",
@@ -29,7 +30,8 @@
       "event": "tool.completed",
       "tool": "clarify",
       "error": false,
-      "preview": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": null, \"user_response\": \"Development\"}]}"
+      "tool_call_id": "limit-fixture",
+      "preview": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": null, \"status\": \"answered\", \"user_response\": \"Development\"}], \"outcome\": \"submitted\"}"
     },
     {
       "event": "run.failed",
@@ -66,7 +68,7 @@
     },
     {
       "role": "tool",
-      "content": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": null, \"user_response\": \"Development\"}]}",
+      "content": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": null, \"status\": \"answered\", \"user_response\": \"Development\"}], \"outcome\": \"submitted\"}",
       "tool_call_id": "limit-fixture",
       "tool_calls": null
     },

@@ -16,7 +16,8 @@
     {
       "event": "tool.started",
       "tool": "clarify",
-      "preview": "Which environment?"
+      "preview": "Which environment?",
+      "tool_call_id": "clarify-fixture"
     },
     {
       "event": "talaria.clarification.request",
@@ -36,6 +37,7 @@
       "event": "tool.completed",
       "tool": "clarify",
       "error": false,
+      "tool_call_id": "clarify-fixture",
       "preview": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": [\"Development\", \"Production\"], \"status\": \"unanswered\", \"user_response\": null}], \"outcome\": \"cancelled\"}"
     },
     {
@@ -74,9 +76,10 @@
     },
     {
       "role": "assistant",
-      "content": "Operation interrupted.",
+      "content": "",
       "tool_call_id": null,
-      "tool_calls": null
+      "tool_calls": null,
+      "display_kind": "hidden"
     }
   ]
 }
