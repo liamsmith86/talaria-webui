@@ -6,23 +6,22 @@ and a local model simulator. All messages are synthetic. The fixtures cover
 completed replies, tool calls, interruption and provider errors. Variable IDs
 and timings are removed or normalized.
 
-| Fixtures | Hermes commit used for capture or review |
+| Fixtures | Hermes release they match |
 | --- | --- |
-| `hermes-completed.json` | [`fe04d5b`](https://github.com/NousResearch/hermes-agent/commit/fe04d5b36de1bc2d69d91185f4955c37aaef8c39) |
-| Original tools, interrupted and failure files | [`205645e`](https://github.com/NousResearch/hermes-agent/commit/205645ee424163c7b6cfc032c331c3557797497b) |
-| `-interim` variants | [`f97608f`](https://github.com/NousResearch/hermes-agent/commit/f97608f178d1ffeca59860195ab7da295f7c8e5f) |
-| `-current` variants | [`7239625`](https://github.com/NousResearch/hermes-agent/commit/7239625ae1b786827c952a8ace41fa6fd7f2eec5) |
-| `hermes-interrupted-hidden.json` | [`818c13b`](https://github.com/NousResearch/hermes-agent/commit/818c13be1dc4fd28987e1e881a9408224afd4535) (v0.21.6), also verified on [`46d7718`](https://github.com/NousResearch/hermes-agent/commit/46d7718a52ff33accb15dc0501736fbdb6833cab) |
+| `hermes-completed.json`, `hermes-failure.json` | 0.23.5 to 1.1.2 |
+| `hermes-tools.json`, `hermes-interrupted.json`, `turn-limit.json` | [0.23.5](https://github.com/NousResearch/hermes-agent/commit/a428f5344f777ccafe389c79d5b09384abef1437) |
+| `-ids` variants, whose tool events carry `tool_call_id` | [1.1.2](https://github.com/NousResearch/hermes-agent/commit/d8778557d325ba4ad5c7da02ec9717c7e7b72e66) |
 
 Native tests compare fresh captures with these files. Browser tests replay each
 variant with fragmented and batched delivery, then reload and continue the
 session. See [native checks](../test_extended_access.py) and
 [browser replay tests](../test_response_turns.py).
 
-The hidden interruption variant preserves `display_kind` for the empty assistant
+The interruption fixtures preserve `display_kind` for the empty assistant
 row that closes an interrupted tool sequence. Hermes uses that row to keep model
 history valid while omitting the synthetic interruption banner from the display.
 
 When Hermes changes its event format, inspect the difference before updating a
-fixture. Keep recordings synthetic and limit them to fields the tests need;
-never copy a real conversation into this directory.
+fixture. Delete a variant once no supported release produces it. Keep recordings
+synthetic and limit them to fields the tests need; never copy a real conversation
+into this directory.

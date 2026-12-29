@@ -8,6 +8,7 @@ import subprocess
 import sys
 import threading
 import uuid
+from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import patch
 
@@ -94,6 +95,11 @@ async def verify_kept_turn(client, headers, db, canonical, reply, needle, report
     assert stored, "Saved details vanished with the compaction"
 
 
+def rotates():
+    """Whether this Hermes can still move a compacted session to a new ID; 1.1.2 stopped."""
+    return not (find_spec("agent.compaction") and find_spec("agent.compaction._in_place"))
+
+
 async def verify_rotated_search(client, headers, db, canonical, needle):
     """Rotation copies kept turns to the new session: search finds each once, where it is shown."""
     response = await client.get("/talaria/v1/search", headers=headers, params={"q": needle})
@@ -130,7 +136,10 @@ async def verify_commands(client, db, model):
     assert (await command("", "", name="version"))["status"] == "completed"
     db.create_session("discord-command", "discord")
     assert "Branch" in (await command("discord-command", ""))["error"]
-    for partial, rotate in ((False, False), (True, False), (True, True)):
+    cases = [(False, False), (True, False)]
+    if rotates():
+        cases.append((True, True))
+    for partial, rotate in cases:
         sid = f"compression-{partial}-{rotate}"
         db.create_session(sid, "api_server", model=model)
         for i in range(40):

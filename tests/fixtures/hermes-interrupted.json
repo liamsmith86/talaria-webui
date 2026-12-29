@@ -9,9 +9,14 @@
       "delta": "Before the question."
     },
     {
+      "event": "message.interim",
+      "text": "Before the question.",
+      "already_streamed": true
+    },
+    {
       "event": "tool.started",
       "tool": "clarify",
-      "preview": null
+      "preview": "Which environment?"
     },
     {
       "event": "talaria.clarification.request",
@@ -30,7 +35,8 @@
     {
       "event": "tool.completed",
       "tool": "clarify",
-      "error": false
+      "error": false,
+      "preview": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": [\"Development\", \"Production\"], \"status\": \"unanswered\", \"user_response\": null}], \"outcome\": \"cancelled\"}"
     },
     {
       "event": "run.cancelled"
@@ -62,15 +68,16 @@
     },
     {
       "role": "tool",
-      "content": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": [\"Development\", \"Production\"], \"user_response\": \"\"}]}",
+      "content": "{\"responses\": [{\"question\": \"Which environment?\", \"choices_offered\": [\"Development\", \"Production\"], \"status\": \"unanswered\", \"user_response\": null}], \"outcome\": \"cancelled\"}",
       "tool_call_id": "clarify-fixture",
       "tool_calls": null
     },
     {
       "role": "assistant",
-      "content": "Operation interrupted.",
+      "content": "",
       "tool_call_id": null,
-      "tool_calls": null
+      "tool_calls": null,
+      "display_kind": "hidden"
     }
   ]
 }

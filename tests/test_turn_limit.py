@@ -11,7 +11,7 @@ from .test_commands import prepare
 
 
 @pytest.mark.parametrize("restored", [False, True])
-@pytest.mark.parametrize("fixture", ["turn-limit", "turn-limit-v0215"])
+@pytest.mark.parametrize("fixture", ["turn-limit", "turn-limit-ids"])
 def test_turn_limit_handoff_reconciles_and_allows_compression(
     page, live_app, monkeypatch, restored, fixture
 ):
