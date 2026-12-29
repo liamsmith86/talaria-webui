@@ -768,6 +768,21 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.approval-effect {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.approval-effect dt {
+  color: var(--muted);
+}
+.approval-effect dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .approval-actions {
   display: flex;
   justify-content: flex-end;

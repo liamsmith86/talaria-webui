@@ -42,6 +42,31 @@ def test_ambiguous_submission_without_idempotency_cannot_repeat(page, live_app):
     assert len(live_app[1].runs) == 1
 
 
+def test_approval_names_what_a_connected_app_reaches(page, live_app):
+    live_app[1].approval_details = {
+        "command": "<connectors__gmail__SEND_EMAIL> (plugin approval rule)",
+        "description": "Sending email needs approval",
+        "effect": {
+            "action": "send",
+            "recipients": ["ada@example.com", "bob@example.com"],
+            "account": None,
+            "reversible": False,
+            "unreadable": ["thread recipients"],
+        },
+    }
+    page.get_by_label("Message Hermes").fill("An approval to send")
+    page.get_by_role("button", name="Send message", exact=True).click()
+    card = page.get_by_role("region", name="Approval required")
+    for text in (
+        "Sending email needs approval",
+        "ada@example.com, bob@example.com",
+        "Unknown",
+        "thread recipients",
+        "This can’t be undone.",
+    ):
+        expect(card.get_by_text(text, exact=True)).to_be_visible()
+
+
 def test_restricted_approval_choices(page, live_app):
     live_app[1].approval_choices = ["deny"]
     page.get_by_label("Message Hermes").fill("A restricted approval")

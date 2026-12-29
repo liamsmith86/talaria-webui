@@ -37,6 +37,7 @@ class FakeHermes:
         self.stops = 0
         self.approvals = 0
         self.approval_choices = ["once", "session", "deny"]
+        self.approval_details = {}
         # Hermes's session authority: prompts settle by prompt ID and generation.
         self.native_controls = False
         # ...which also refuses API turns in sessions another surface owns.
@@ -553,7 +554,11 @@ class FakeHermes:
             run.update(status="unknown", admission_id="lost-admission", execution_generation=2)
             return
         if approval:
-            prompt = {"command": "python -m pytest", "choices": self.approval_choices}
+            prompt = {
+                "command": "python -m pytest",
+                "choices": self.approval_choices,
+                **self.approval_details,
+            }
             if self.native_controls:
                 prompt.update(kind="approval", prompt_id="test-approval", execution_generation=3)
                 run["pending_controls"] = [prompt]

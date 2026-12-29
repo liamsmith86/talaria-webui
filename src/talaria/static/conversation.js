@@ -284,6 +284,25 @@ function sameData(a, b) {
   return names.length === Object.keys(b).length && names.every((name) => sameData(a[name], b[name]));
 }
 
+// For a tool rather than a command, `command` only names the tool. Hermes 1.1 and later also say
+// what a connected app's call reaches.
+function ApprovalDetails({ request }) {
+  const effect = request.effect;
+  const names = (value) =>
+    Array.isArray(value) ? value.filter((v) => typeof v === "string").join(", ") : "";
+  const unread = names(effect?.unreadable);
+  return html`${request.command && request.description &&
+    request.description !== request.command && html`<p dir="auto">${request.description}</p>`}
+    ${effect && html`<dl class="approval-effect">
+      <dt>${t("Recipients")}</dt>
+      <dd dir="auto">${names(effect.recipients) || t("Unknown")}</dd>
+      <dt>${t("Account")}</dt>
+      <dd dir="auto">${effect.account || t("Unknown")}</dd>
+      ${unread && html`<dt>${t("Not shown here")}</dt><dd dir="auto">${unread}</dd>`}
+    </dl>`}
+    ${effect?.reversible === false && html`<p>${t("This can’t be undone.")}</p>`}`;
+}
+
 function Approval({ sid, request }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -315,6 +334,7 @@ ${request.command ||
       request.preview ||
       t("A tool needs your permission to continue.")}</pre
     >
+    <${ApprovalDetails} request=${request} />
     ${error && html`<div class="form-error" role="alert">${t(error)}</div>`}
     <div class="approval-actions">
       ${choices.includes("deny") &&
