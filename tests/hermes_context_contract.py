@@ -55,8 +55,9 @@ def configure(prompt="PROFILE_INSTRUCTION", **extras):
                     "context_length": 128000,
                 },
                 "agent": {"system_prompt": prompt},
-                # Keep title-model requests out of the conversation simulator.
+                # Keep title and skill-review requests out of the conversation simulator.
                 "auxiliary": {"title_generation": {"enabled": False}},
+                "skills": {"creation_nudge_interval": 0},
                 "prefill_messages_file": "prefill.json",
                 **extras,
             }
