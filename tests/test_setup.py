@@ -584,7 +584,8 @@ def test_native_hermes_key_reuse_plugin_and_config_preservation(tmp_path):
     wizard.hermes_request(python, home, action="backup")
     from talaria.plugin_install import main as export
 
-    export(["--home", str(home)])
+    # Name the Hermes under test, or a different one on PATH is found first.
+    export(["--home", str(home), "--hermes-command", str(python.with_name("hermes"))])
     info = wizard.hermes_request(python, home, enable=True, plugin=True)
     assert info["enabled"] and len(info["key"]) >= 32
     again = wizard.hermes_request(python, home, enable=True, plugin=True)

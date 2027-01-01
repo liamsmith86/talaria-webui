@@ -174,8 +174,9 @@ def gateway(tmp_path_factory, artifacts, **settings):
         "gateway": {"multiplex_profiles": False},
         "plugins": {"enabled": ["talaria-webui"]},
         "terminal": {"cwd": str(workspace)},
-        # Tests share one gateway; memories would carry between them.
+        # Tests share one gateway; memories and learned skills would carry between them.
         "memory": {"memory_enabled": False, "user_profile_enabled": False},
+        "skills": {"creation_nudge_interval": 0},
         # API sessions omit clarify by default; Talaria answers it inline.
         "platform_toolsets": {"api_server": ["hermes-api-server", "clarify"]},
         # Ask in Talaria for every flagged command, instead of an auxiliary model.
@@ -206,6 +207,8 @@ def gateway(tmp_path_factory, artifacts, **settings):
     }
     env |= {
         "HERMES_HOME": str(home),
+        # Hermes allows each user one gateway, and every parallel worker starts its own.
+        "HERMES_GATEWAY_LOCK_DIR": str(home / "gateway-locks"),
         "HERMES_DISABLE_LAZY_INSTALLS": "1",
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONUNBUFFERED": "1",

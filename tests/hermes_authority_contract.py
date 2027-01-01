@@ -86,6 +86,8 @@ async def main():
                 "platform_toolsets": {"api_server": ["hermes-api-server", "clarify"]},
                 "approvals": {"mode": "manual"},
                 "auxiliary": {"title_generation": {"enabled": False}},
+                # A background skill review would take the replies planned for a turn.
+                "skills": {"creation_nudge_interval": 0},
             }
         )
     )
